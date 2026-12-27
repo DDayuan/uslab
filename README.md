@@ -9,6 +9,20 @@
 - `hosted/` 保存站点源码。构建前需单独准备私有部署配置 `.openai/hosting.json`、`runner.zip` 以及同批次的 `initial.json` 和 `study.json`。更新流程见 [hosted/UPDATE.md](hosted/UPDATE.md)。
 - 定时研究使用[独立部署包](cloud/README.md)。源码仓库的定时计算默认关闭。
 
+### 完整回归测试的前置数据
+
+两套测试包含对历史批次的复核。仅克隆代码后，有些测试会跳过，有些会因找不到文件报错。请从同一份本地归档恢复 `cache/` 和各模块的历史输出，保留原始日期目录。尤其要检查以下路径。
+
+| 测试 | 需要的归档 |
+| --- | --- |
+| 日度复评 | `vintages/daily/` |
+| 关系图 | `factorlab/output/20261216T002545-retry/` |
+| 外部数据 | `sources_lab/output/` |
+| 因子验证 | `validation/output/20261219T120508111705/` |
+| Alpha 目录 | `discovery/output/2026-12-18/coverage.csv` 和上文的论文 |
+
+在项目根目录运行 `python -X utf8 -m unittest discover -s tests` 和 `python -X utf8 -m unittest discover -s alpha -t .`。新抓取的数据不能替代指定历史批次。
+
 ## A · 量化基本面投资
 
 双击 [start-research.cmd](start-research.cmd)，即可打开[基本面研究台](http://127.0.0.1:8766/)。这是独立的只读本机服务，页面下方可以打开 R1 到 R5 的存档。重启电脑后需要再次启动。原有 start.cmd 仍用于其他研究流程。
