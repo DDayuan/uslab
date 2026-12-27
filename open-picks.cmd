@@ -1,3 +1,2 @@
 @echo off
-cd /d "%~dp0"
-start "" "%~dp0fundamentals\preview\index.html"
+call "%~dp0start.cmd"

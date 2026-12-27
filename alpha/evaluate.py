@@ -22,7 +22,7 @@ def folds(index):
         valid=np.flatnonzero(index.year==year)
         yield np.arange(valid[0]-45),valid
 
-def fit(x,y,train,valid,*,constraints=None,support=None,research_options=None):
+def fit(x,y,train,valid,*,constraints=None,support=None,research_options=None,explain=None):
     a=x[train]
     b=y[train].copy()
     mask=(np.isfinite(a).all(axis=2) if support is None else support[train])&np.isfinite(b)
@@ -41,6 +41,11 @@ def fit(x,y,train,valid,*,constraints=None,support=None,research_options=None):
     ok=np.isfinite(v).all(axis=2) if support is None else support[valid]
     out=np.full(ok.shape,np.nan)
     if ok.any():out[ok]=model.predict(v[ok],num_threads=2)
+    if explain is not None and ok[-1].any():
+        contributions=model.predict(v[-1,ok[-1]],pred_contrib=True,num_threads=2)
+        if not np.allclose(contributions.sum(axis=1),out[-1,ok[-1]]):
+            raise ValueError('inconsistent contributions')
+        explain.update(zip(np.flatnonzero(ok[-1]),contributions))
     return out
 
 def weights(row,n):

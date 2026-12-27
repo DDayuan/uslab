@@ -6,5 +6,5 @@ if not exist ".venv\Scripts\python.exe" (
     pause
     exit /b 1
 )
-".venv\Scripts\python.exe" -X utf8 tools\start.py
+".venv\Scripts\python.exe" -X utf8 -m fundamentals.dashboard --open
 if errorlevel 1 pause

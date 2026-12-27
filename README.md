@@ -1,5 +1,15 @@
 # 衡远 · 美股中长期研究室
 
+## 衡远统一入口
+
+双击 [start.cmd](start.cmd)，打开[衡远](http://127.0.0.1:8766/)。点击「更新每日排名」刷新，点公司展开基本面及模型贡献。组合回测和旧版因子检验在同页下方。历史快捷方式均指向本页。
+
+## 每日科技股模拟组合
+
+Windows 双击 `daily-picks.cmd` 更新并打开本地页面。命令行用 `python -X utf8 -m alpha.daily`，附加 `--check` 才重做回测。需原研究环境（包括 LightGBM 和 pypdf）和 2026-12-18 的 `events/output/2026-12-18/industry.csv`、`discovery/output/2026-12-18/coverage.csv`。按最近已收盘交易日复用核验后的数据，跨日重新抓取。输出见 `alpha/output/daily/日期/`，失败不打开旧页面。
+
+个股按 T−1 截止的 20 日收益正负分组。趋势模型用 14 项量价，回调观察模型额外使用 5 项财务。每年扩展训练，留出 45 个交易日，目标为 T+2 开盘至其后 20 日开盘收益在各组内的标准分。每日刷新仅供观察。历史模拟每 20 日换仓，买卖各千一，现金收益为零。每日版按实际输入判缺，不要求旧实验中未采用的其他因子完整。选股池固定，历史结果含幸存者偏差。报告按空仓起步，不读取券商账户。
+
 ## 从源码恢复
 
 本仓库保存研究代码、测试、网页模板、研究文档及人工核验的输入。行情、运行结果、个人配置、本地模型和虚拟环境均未提交。历史文档中的持仓和估值仅供回溯。
@@ -22,6 +32,9 @@
 | Alpha 目录 | `discovery/output/2026-12-18/coverage.csv` 和上文的论文 |
 
 在项目根目录运行 `python -X utf8 -m unittest discover -s tests` 和 `python -X utf8 -m unittest discover -s alpha -t .`。新抓取的数据不能替代指定历史批次。
+
+<details>
+<summary>旧版研究与历史操作记录（旧入口及端口已停用）</summary>
 
 ## A · 量化基本面投资
 
@@ -158,3 +171,5 @@ uv pip install --python .venv\Scripts\python.exe -r requirements.lock
 ~~~
 
 代码按职能分为 feeds.py（公开源与归档）、sessions.py（日历）、audit.py（核验）、research.py（指标与滚动检验）、portfolio.py（资金情景）、app.py（本地服务）、web/（交互页面）、tools/（启动和前瞻统计）、tests/（验证）。采用个人研究用途，未提供行情再分发许可。
+
+</details>

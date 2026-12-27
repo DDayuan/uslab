@@ -48,18 +48,18 @@ def volume_units(ix,events):
         unit.loc[ix<day]*=e['denominator']/e['numerator']
     return unit,count
 
-def load(u,*,with_scale=False):
-    ix=calendar().sessions_in_range('2022-03-07',DAY)
-    receipts=json.loads(SOURCE.read_bytes())['inputs']
+def load(u,*,with_scale=False,batch=None):
+    day,root,receipts=batch if batch is not None else (DAY,BASE/DAY,json.loads(SOURCE.read_bytes())['inputs'])
+    ix=calendar().sessions_in_range('2022-03-07',day)
     arrays={}
     audit=[]
     for t,r in u.iterrows():
         def get(k):
             key=t+'.'+k
             meta=key+'.meta'
-            if json.loads((BASE/DAY/meta).read_bytes())!=receipts[meta]:
+            if json.loads((root/meta).read_bytes())!=receipts[meta]:
                 raise ValueError('changed input '+key)
-            return json.loads(readfile(BASE/DAY,key,urls(t,r.cik,k)))
+            return json.loads(readfile(root,key,urls(t,r.cik,k)))
         a=get('y')['chart']['result'][0]
         if a['meta']['symbol']!=t or a['meta']['currency']!='USD':
             raise ValueError(t)

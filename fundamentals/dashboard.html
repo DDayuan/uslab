@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>衡远 · 基本面研究台 | 每日组合</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#173731;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main,header>div{max-width:1260px;margin:auto;padding:0 22px}header{background:#103c36;color:white}header>div,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}header>div{padding-block:16px}strong{font-size:24px;letter-spacing:3px}header span{color:#c0dcd4}button,input{font:inherit;border:1px solid #d6e4de;border-radius:8px;background:white;padding:7px 15px;color:#15453c}button,summary{cursor:pointer}button.active,button:hover{background:#13695a;color:white}button:disabled{opacity:.65}header button{background:#c8f2dc}h1{font-size:26px;margin:24px 0 12px}h2{font-size:18px}article,section,details{background:white;border:1px solid #dce6e2;border-radius:14px;margin:16px 0;padding:18px}article{background:#fff4de;color:#834900;border:0;padding:12px 18px}#tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}#tiles section{margin:0}#tiles b{display:block;font-size:24px}small,p{color:#57716a;font-size:14px}summary{font-weight:bold}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}td,th{padding:12px 10px;border-bottom:1px solid #edf1ef}th{color:#55716a;font-weight:500;background:#f4f8f6}td:first-child,th:first-child{text-align:left}tr.stock{cursor:pointer}tr.stock:hover,.expanded{background:#eef8f4}td.more{white-space:normal;text-align:left;background:#f7faf9;padding:15px}a,.ink{color:#096952}#tabs{display:flex;gap:5px;flex-wrap:wrap}.bar{height:4px;background:#26987b;border-radius:5px}footer{margin:25px 0}input{max-width:100%}@media(max-width:760px){#tiles{grid-template-columns:1fr 1fr}main{padding:0 10px}section{padding:10px}#tiles b{font-size:18px}button{font-size:13px;padding:7px 9px}.more>div{max-width:76vw}td{padding:10px 6px}}
+</style>
+<header><div><strong>衡远</strong><span>美股研究室　/　科技股</span><span id="stamp"></span><button id="refresh">更新每日排名</button></div></header>
+<main><h1>每日模拟组合</h1><article id="notice"></article><div id="tiles"></div>
+<section><div class="line"><div id="tabs"></div><input id="search" placeholder="搜索代码、公司或行业" aria-label="搜索全部股票"></div>
+<p id="desc"></p><div class="scroll"><table><thead><tr><th>公司 · 点击展开</th><th>组内排名</th><th>模拟仓位</th><th>收盘 USD</th><th>组内分数</th><th>日波动</th><th>市盈率</th><th>主要贡献</th></tr></thead><tbody id="list"></tbody></table></div>
+<p>两个专家独立排序，分数不可跨组比较，也不表示涨幅。排名每天更新，模拟每 20 个交易日调仓一次。搜索会同时查两组。</p></section>
+<details><summary>排序和仓位怎么算？与旧版衡远有什么区别？</summary>
+<p>按截至前一日的 20 日涨跌分组。趋势延续用 14 个量价特征，回调修复另加现金回报、营收增长、利润率变化、盈利和自由现金流收益率。LightGBM 按年扩展训练，隔离 45 个交易日，预测信号后第二个交易日开盘起 20 日的组内相对表现。</p>
+<p>只有趋势组参与模拟持仓。前十按近 20 日波动率倒数分配，边界并列平分。总股票比例取 100% 与 20% 除以历史压力回撤中的较小值。压力测试将当前股票组合在共同历史日每日恢复固定比例。实际换股可能亏得更多。趋势候选不超过十只时模拟空仓。</p>
+<p>旧榜只看经营现金流／资产、同报告期营收同比、经营现金流／稀释市值，先比较三项中排名最差的一项。旧名次只在个股展开处对照，不计入今日分数。</p></details>
+<details id="back"><summary>回测与风险 · 查看组合对照</summary><div id="metrics"></div><p>每 20 个交易日换仓，买卖各计千一，按开盘价记录净值。固定股票池存在幸存者偏差，回测含已研究过的样本，不能保证未来回撤。</p>
+<details><summary>历史因子检验 · 旧基本面研究，未用于今日配仓</summary><div id="checks"></div></details></details>
+<footer><small>数据来自 Yahoo Finance、Stock Analysis 和 SEC。固定研究池，按空仓起步。无自动交易。</small></footer></main>
+<script type="application/json" id="data">__PAYLOAD__</script><script>
+const d=JSON.parse(document.getElementById('data').textContent),m=d.info,$=id=>document.getElementById(id)
+const esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const pct=x=>x==null?'—':(100*x).toFixed(2)+'%',num=(x,n=2)=>x==null?'—':Number(x).toFixed(n)
+const stale=!m||m.day!==d.expected,rows=d.rows,old=new Map(d.old.map(x=>[x.t,x]))
+$('stamp').textContent=m?'美股收盘　'+m.day:'未生成'
+$('notice').textContent=!m?'暂无核验通过的排名，请更新。':(stale?'历史快照已过期，最近应为 '+d.expected+'。请先更新。　':'')+'模拟研究　·　回测未通过 20% 回撤目标，未连接券商。'
+if(m)$('tiles').innerHTML=[['股票占比',pct(1-m.cash)],['现金占比',pct(m.cash)],['模拟入场日',m.entry],['下次常规信号',m.review]].map(([k,v])=>'<section><small>'+k+'</small><b>'+esc(v)+'</b></section>').join('')
+let tab='all'
+const group=x=>({continuation:'趋势',reversal:'回调',excluded:'缺失'})[x.route]
+const views={all:['全部',x=>true],book:['模拟持仓',x=>x.weight>0],trend:['趋势延续',x=>x.route==='continuation'],pull:['回调观察',x=>x.route==='reversal']}
+function draw(){
+const q=$('search').value.toLowerCase().trim()
+$('tabs').innerHTML=Object.entries(views).map(([id,[title,test]])=>'<button data-id="'+id+'" class="'+(!q&&id===tab?'active':'')+'">'+title+' '+rows.filter(test).length+'</button>').join('')
+const show=rows.filter(x=>q?[x.t,x.company,x.industry].join(' ').toLowerCase().includes(q):views[tab][1](x))
+$('desc').textContent=(q?'匹配 '+show.length+' 家。':tab==='pull'?'回调专家仅供观察，不参与持仓。':'趋势专家决定模拟组合，回调专家单独观察。')+(m?' 当前组合压力回撤 '+pct(m.stress)+'。':'')
+$('list').innerHTML=show.map(x=>'<tr class="stock" tabindex="0" data-t="'+esc(x.t)+'"><td><b class="ink">'+esc(x.t)+'</b>　'+esc(x.company)+'</td><td>'+group(x)+' '+(x.rank??'—')+'</td><td>'+(x.weight?pct(x.weight)+'<div class="bar" style="width:'+Math.min(100,x.weight*1000)+'%"></div>':'—')+'</td><td>'+num(x.close)+'</td><td>'+num(x.score,4)+'</td><td>'+pct(x.vol20)+'</td><td>'+num(x.PE,1)+'</td><td><small>'+esc(x.why)+'</small></td></tr>').join('')||'<tr><td colspan="8">没有匹配的公司</td></tr>'
+}
+$('tabs').onclick=e=>{if(e.target.dataset.id){tab=e.target.dataset.id;$('search').value='';draw()}}
+$('search').oninput=draw
+$('list').onkeydown=e=>{if(e.key==='Enter')e.target.click()}
+$('list').onclick=e=>{
+ const tr=e.target.closest('tr.stock');if(!tr)return
+ if(!tr.classList.toggle('expanded')){tr.nextElementSibling.remove();return}
+ const x=rows.find(x=>x.t===tr.dataset.t),o=old.get(x.t)
+ const td=tr.parentNode.insertRow(tr.sectionRowIndex+1).insertCell();td.colSpan=8;td.className='more'
+ const link=String(x.url).startsWith('https://www.sec.gov/')?'<a target="_blank" rel="noopener" href="'+encodeURI(x.url)+'">SEC 原文 ↗</a>':''
+ const contributions=Object.entries(d.names).filter(([k])=>x['effect_'+k]!=null).map(([k,v])=>v+' '+num(x['effect_'+k],4))
+ td.innerHTML='<div><b>'+esc(x.industry)+'</b>　前 20 日 '+pct(x.prior20)+'　P/FCF '+num(x.PFCF)+'<p>财报披露 '+esc(x.filed)+'　现金回报 '+pct(x.quality)+'　营收增长 '+pct(x.growth)+'　现金收益率 '+pct(x.value)+'　'+link+'</p><p>'+(o?'旧衡远 '+esc(o.signal)+'　基本面名次 '+(o.position??'缺失')+' ／ '+d.old.length+'　'+esc(o.business??''):'旧基本面榜未覆盖')+'</p><p>模型基准值 '+num(x.effect_bias,4)+'　各项对本组分数的贡献　'+esc(contributions.join(' · '))+'</p></div>'
+}
+function table(id,header,body){$(id).innerHTML=body.length?'<div class="scroll"><table><thead><tr>'+header.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'暂无核验记录'}
+table('metrics',['策略','开始','结束','有效期','年化','最大回撤'],d.metrics.map(x=>[({pool:'趋势组等权',top10:'前十等权',risk5:'前五风险配仓',risk10:'前十风险配仓 · 当前规则'})[x.strategy],x.start,x.end,x.active,pct(x.cagr),pct(x.dd)]))
+table('checks',['基本面因子','结束','月数','1 个月 Rank IC','ICIR','年化 ICIR'],d.checks.map(x=>[x.label,x.last,x.n,num(x.mean,3),num(x.icir,3),num(x.annual,3)]))
+draw()
+const btn=$('refresh')
+if(location.protocol==='file:'){btn.textContent='离线快照 · 用 start.cmd 更新';btn.disabled=true}
+btn.onclick=async()=>{btn.disabled=true;btn.textContent='核验数据中…';try{const res=await fetch('/daily-update',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!res.ok)throw Error();location.reload()}catch{$('notice').textContent='更新失败或正在更新，下方保留旧快照。请检查终端并稍后重试。';btn.disabled=false;btn.textContent='重试更新'}}
+</script></html>

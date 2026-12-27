@@ -16,7 +16,7 @@ HERE=Path(__file__).resolve().parent
 DAY="2026-12-18"
 OUT=HERE/"output"/DAY
 START="2022-03-07"
-def inputs(root,r,ix,registry):
+def inputs(root,r,ix,registry,*,asof=DAY):
     t=r["t"]
     def get(k):return json.loads(readfile(root,t+"."+k,urls(t,r["cik"],k)))
     a=get("y")["chart"]["result"][0]
@@ -48,9 +48,9 @@ def inputs(root,r,ix,registry):
         require(path.name==t+".sec.json","unexpected source")
         return sec
     with patch.object(cf,"UNIVERSE",registry),patch.object(cf,"read",source),patch.object(base,"read",source),patch.object(fd,"read",source),patch.object(fd,"ALL",registry):
-        h=cf.filings(root,t,DAY)
+        h=cf.filings(root,t,asof)
         fd.supplement(root,t,h)
-        splits=fd._splits(a,DAY)
+        splits=fd._splits(a,asof)
         rows=[]
         for i in month_ends(ix)+[len(ix)-1]:
             d=ix[i]
