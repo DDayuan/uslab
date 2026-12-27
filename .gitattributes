@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+/docs/superpowers/specs/rd-agent-long-horizon-adaptation.zh-CN.md -text

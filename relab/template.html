@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>行业影响与公司关系 · R3</title>
+<style>
+:root{--dark:#152e41;--ink:#163349;--sub:#4f6875;--rule:#d4e1e6;--green:#096c59}
+*{box-sizing:border-box}body{margin:0;background:#eff4f5;color:var(--ink);font:15px/1.65 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,100%);margin:auto;padding:28px 18px}header,section{padding:24px 30px;border-radius:16px;background:white;margin-bottom:20px;border:1px solid var(--rule)}
+header{background:var(--dark);color:white}header p{color:#e1edf4}header a{color:#aff1df;margin-right:22px}
+small{letter-spacing:.04em}h1,h2,p,h3{margin:6px 0 12px}h1{font-size:clamp(23px,4vw,34px)}h2{font-size:22px}
+p,footer{color:var(--sub)}a{color:var(--green);text-underline-offset:3px}a:hover{color:#b46713}
+.row,.metrics{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.metrics{align-items:stretch;margin:18px 0}.metrics div{flex:1;min-width:148px;border-top:3px solid #338b83;background:#f3f8f8;padding:14px 18px}
+.metrics strong{display:block;font-size:27px}.metrics small{color:var(--sub)}
+label{font-size:14px;font-weight:600}select{color:var(--ink);padding:8px;background:white;border:1px solid #9cb0bb;max-width:100%;border-radius:7px;font:inherit}
+.note{background:#f4f7ef;border-radius:9px;padding:12px 18px;margin:14px 0}.scroll{overflow:auto;max-height:390px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;white-space:nowrap}td,th{border-bottom:1px solid var(--rule);padding:8px}th{background:#edf4f6;position:sticky;top:0}td:first-child,th:first-child{text-align:left}tr.mark{background:#fff0d7}details{margin:14px 0}summary{color:var(--green);cursor:pointer}
+.map{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:18px;margin:18px 0}
+#viz{align-self:center}svg{width:100%;display:block;max-height:530px}#cards{max-height:540px;overflow:auto;padding-right:8px}
+article{border-left:3px solid var(--c);background:#f5f8f9;border-radius:0 10px 10px 0;padding:12px 15px;margin-bottom:12px}
+article p,article a{font-size:14px}article a{display:block}#legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}#legend span{border-bottom:3px solid var(--c);font-size:13px}
+footer{font-size:13px;padding:0 10px 22px}
+@media(max-width:730px){main{padding:10px}header,section{padding:18px 14px}.map{grid-template-columns:1fr}.metrics div{min-width:110px;padding:8px}.metrics strong{font-size:22px}#cards{max-height:490px}.row{justify-content:flex-start}}
+</style></head><body><main>
+<header><small>USLAB　/　R3　　历史研究　·　非交易信号</small>
+<h1>分清风险来源，追溯企业联系</h1><p id="stamp"></p>
+<a href="#risk">01　逐月拆解排名</a><a href="#network">02　查看公司关系</a></header>
+<section id="risk"><div class="row"><h2>01　模型真的会挑同行吗？</h2><label>信号月末　<select id="period"></select></label></div>
+<p id="when"></p>
+<div id="metrics" class="metrics"></div>
+<div class="note" id="example"></div>
+<p>每个截面都将最弱记为 1，最强记为当天公司数。先把模型名次和实际收益名次各减去各自的同行平均。再用行业、市场 β、日波动和规模共同解释两列名次，比较两列剩余值的相关性。表内后三对数字均以名次为单位，实际回报另列。</p>
+<div class="scroll"><table><thead><tr><th>代码</th><th>行业</th><th>实际半年收益</th><th>预测秩</th><th>实际秩</th><th>行业后预测</th><th>行业后实际</th><th>全部后预测</th><th>全部后实际</th></tr></thead><tbody id="ranks"></tbody></table></div>
+<details><summary>为什么控制后可能提高，也可能降低？</summary>
+<p>如果模型大量选择芯片股而该行业整体上涨，原始排序可能被抬高。行业整体下跌时，同一偏好会拖累排序。控制后重点看同行内部以及风险特征以外的信息。只有一家公司的行业在行业去均值后两项均为零。</p>
+<p id="avg"></p>
+<p>风险控制在第一轮回放后追加。每月用截面最小二乘回归，β、波动、规模均转为截面秩。残差直接计算 Pearson 相关。没有重新交易，没有对冲，也没有验证账户最大回撤。每期股票数少、控制变量多，结果容易波动。</p></details>
+</section>
+<section id="network"><h2>02　同一对公司可以有多重关系</h2>
+<p>查看月末之前已有公开证据的联系。证据按披露日累计，历史披露无法确认合约今天仍然有效。关系样本事后整理，仅供研究，不回填为当时的交易信号。</p>
+<div class="row"><label>中心公司　<select id="ticker"></select></label><label>截至月末　<select id="asof"></select></label><label>关系层　<select id="kind"></select></label></div>
+<div id="legend"></div><p id="count"></p>
+<div class="map"><div id="viz"></div><div id="cards" aria-live="polite"></div></div>
+<div class="note" id="funds"></div>
+<p>采购与部署按供应方指向使用方显示。竞争按披露方记录，媒体按无向公司对记录。相同类型与业务范围的复述保留多份证据，不增加关系数。图中同一公司对同类关系只画一条线，具体业务见证据卡。</p>
+<p>两篇手选路透报道只演示去重。收录的四家公司两两共现，存在明确的选样偏差。缺少独立连续的新闻母样本时，不估计市场热度、相关强度或股价方向。公司公告与新闻分开计数。</p>
+</section><footer>所有关系均无投资权重。R2 估值采用稀释股数代理。R3 未训练新模型。<br>
+<a href="risk.csv">逐股风险分解</a>　<a href="../evidence.json">证据摘要</a>　<a href="../README.md">计算说明</a>　<a href="manifest.json">本地文件摘要</a></footer></main>
+<script type="application/json" id="contents">__CONTENT__</script>
+<script>
+'use strict'
+const el=id=>document.getElementById(id),d=JSON.parse(el('contents').textContent)
+const fmt=(x,n=3)=>(x>0?'+':'')+x.toFixed(n),ops=list=>list.map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')
+const data=d.evidence.records,byId=Object.fromEntries(data.map(r=>[r.id,r]))
+const cols={supply:'#0d7163',competition:'#c05c30',deployment:'#245fc1',commitment:'#007e99',plan:'#8060a1',media:'#677582'}
+el('stamp').textContent='R2 行情核验至 '+d.day+'。R3 收录 '+data.length+' 份公开材料，另附原有岭回归的 '+d.stats.length+' 个半年窗口复算。'
+el('period').innerHTML=ops(d.stats.map(x=>[x.day,x.day]).reverse())
+el('period').value=d.stats.at(-1).day
+el('ticker').innerHTML=ops(Object.entries(d.companies).sort().map(([k,v])=>[k,k+' · '+v]))
+el('ticker').value='NVDA'
+el('asof').innerHTML=ops(Object.keys(d.graphs).reverse().map(k=>[k,k]))
+el('asof').value=Object.keys(d.graphs).at(-1)
+el('kind').innerHTML=ops([['all','全部关系'],...Object.entries(d.kinds)])
+el('kind').value='all'
+el('legend').innerHTML=Object.entries(d.kinds).map(([k,v])=>'<span style="--c:'+cols[k]+'">'+v+'</span>').join('')
+function risk(){
+ const day=el('period').value, s=d.stats.find(x=>x.day===day), rows=d.details.filter(x=>x.day===day)
+ el('when').textContent='11 因子岭回归 · '+s.n+' 家公司 · '+s.entry+' 收盘至 '+s.exit+' 收盘。下方三项均为本期相关系数。'
+ el('metrics').innerHTML=[['原始 Rank IC',s.ic],['控制行业后',s.industry],['行业及三项风险后',s.partial]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+fmt(v)+'</strong></div>').join('')
+ const r=rows.find(x=>x.t==='AMD')||rows[0]
+ el('example').textContent='以 '+r.t+' 为例，预测秩为 '+r.scoreRank+'，'+r.sector+'组平均为 '+(r.scoreRank-r.withinScore).toFixed(1)+'，相差 '+fmt(r.withinScore,1)+'。实际收益秩为 '+r.returnRank+'，组平均为 '+(r.returnRank-r.withinReturn).toFixed(1)+'，相差 '+fmt(r.withinReturn,1)+'。'
+ el('ranks').innerHTML=rows.map(v=>'<tr class="'+(v.t===r.t?'mark':'')+'">'+[v.t,v.sector,fmt(v.realizedReturn*100,2)+'%',v.scoreRank,v.returnRank,...[v.withinScore,v.withinReturn,v.adjustedScore,v.adjustedReturn].map(x=>Math.abs(x)<1e-9?'0':fmt(x,2))].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')
+ const means=['ic','industry','partial'].map(k=>fmt(d.stats.reduce((sum,x)=>sum+x[k],0)/d.stats.length))
+ el('avg').textContent='18 个半年滚动窗口的三项平均依次为 '+means.join('、')+'。最多只有 3 段互不重叠。'
+}
+function graph(){
+ const day=el('asof').value,t=el('ticker').value,kind=el('kind').value
+ const edges=d.graphs[day].filter(e=>(e.a===t||e.b===t)&&(kind==='all'||kind===e.kind))
+ const other=e=>e.a===t?e.b:e.a
+ const peers=[...new Set(edges.map(other))].sort()
+ el('count').textContent=t+' · '+peers.length+' 家关联公司 · '+edges.length+' 条分业务记录。未收录的联系属于未知。'
+ let links='',nodes=''
+ const node=(x,y,name,center)=>'<g transform="translate('+x+' '+y+')"><rect x="-33" y="-15" width="66" height="30" rx="9" fill="'+(center?'#122f40':'#f1f5f7')+'" stroke="#a8becb"/><text text-anchor="middle" y="5" font-size="14" font-weight="650" fill="'+(center?'white':'#163349')+'">'+name+'</text></g>'
+ peers.forEach((p,i)=>{
+ const theta=2*Math.PI*i/peers.length-Math.PI/2,x=206*Math.cos(theta),y=206*Math.sin(theta)
+ const layers=[...new Set(edges.filter(e=>other(e)===p).map(e=>e.kind))]
+ layers.forEach((k,j)=>{
+ const offset=(j-(layers.length-1)/2)*25
+ links+='<path d="M0 0 Q'+(x/2-offset*Math.sin(theta))+' '+(y/2+offset*Math.cos(theta))+' '+x+' '+y+'" fill="none" stroke="'+cols[k]+'" stroke-width="2.7" '+(['plan','media'].includes(k)?'stroke-dasharray="5 4"':'')+'><title>'+t+' · '+d.kinds[k]+' · '+p+'</title></path>'
+ })
+ nodes+=node(x,y,p,false)
+ })
+ el('viz').innerHTML=peers.length?'<svg viewBox="-250 -235 500 470" role="img" aria-label="'+t+' 的关联企业">'+links+nodes+node(0,0,t,true)+'</svg>':'该月该层没有已核对的证据。'
+ el('cards').innerHTML=edges.map(e=>{
+ const recs=e.docs.map(id=>byId[id]),c=recs.at(-1).claims.find(x=>x.scope===e.scope&&x.kind===e.kind)
+ const label=e.a+(['media','competition'].includes(e.kind)?' ↔ ':' → ')+e.b
+ const body=c?c.description:'去重后 '+e.stories+' 篇，涉及 '+e.events+' 个事件。仅供演示。'
+ const sources=recs.map(r=>'<a href="'+r.url+'" target="_blank" rel="noreferrer">'+r.published+' · '+r.title+'</a>').join('')
+ return '<article style="--c:'+cols[e.kind]+'"><b>'+label+'</b><br>'+d.kinds[e.kind]+' · '+e.scope+'<p>'+body+'</p>'+sources+'</article>'
+ }).join('')
+ const f=d.capex.find(x=>x.signal===day&&x.t===t)
+ el('funds').innerHTML=t+' 的资本开支观察　'+(f.capex==null?'同口径数据缺失。':'购建固定资产现金支出 '+(f.capex/1e8).toFixed(2)+' 亿美元，覆盖 '+f.start+' 至 '+f.end+'。')+'<a href="'+f.url+'" target="_blank" rel="noreferrer">'+f.filed+' 财报</a>'+(f.bridgeUrl?' · <a href="'+f.bridgeUrl+'" target="_blank" rel="noreferrer">衔接年报</a>':'')+'。这是公司层面的数据，无法据此把金额分给某家供应商。'
+}
+el('period').onchange=risk
+el('ticker').onchange=el('asof').onchange=el('kind').onchange=graph
+risk();graph()
+</script></body></html>

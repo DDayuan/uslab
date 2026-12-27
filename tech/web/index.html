@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>衡远 · 美股研究室 | 科技股组合</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script src="ui.js" defer></script></head>
+<body><header><div class="bar wrap"><b><img src="mark.svg" width="33" alt="">衡远 <span>美股研究室</span></b>
+<nav><a class="plain" href="/forward"><b>前瞻估值</b></a><button data-tab="home" class="active">科技股组合</button><button data-tab="value">估值实验</button><button data-tab="all">个股比较</button><button data-tab="test">回撤检验</button><button data-tab="audit">数据审计</button></nav>
+<div class="status"><small id="stamp">读取数据中</small><button id="refresh">↻ 更新</button></div></div></header>
+<div class="wrap"><p role="status" style="background:#fff2cf;padding:12px;color:#713e15">仅供旧策略实验。这里的默认权重、估值分数、价位及仓位未经校准，已停用作投资依据。<a href="/forward">返回 F2 研究页</a></p><div id="alert" role="status" hidden></div>
+<div id="intro" class="split"><div><div class="eyebrow">原策略对照 · 仓位独立计算 · <a href="/forward">查看当前前瞻组合 ↗</a></div><h1 id="title">科技股组合</h1></div>
+<form id="search"><input id="query" placeholder="输入公司或代码，例如「我想买一些微软」" aria-label="查询公司" required><button>研究 ↗</button></form></div>
+<main id="home" hidden>
+<section class="hero" id="summary"></section>
+<section id="watch"></section>
+<div class="columns"><div>
+<section><div class="split"><h2>个股配置</h2><span class="tag">仅个股 · 无杠杆</span></div>
+<p id="caption"></p><div id="orders"></div><p class="note">点选公司查看理由。金额为美元，含假设单边成本 0.30%，按可买碎股试算。整股估算向下取整，差额留现金。</p></section>
+<section id="schedule"></section></div>
+<aside><section class="control"><div class="split"><h2>资金与回撤</h2><button id="reset" class="plain">恢复默认</button></div>
+<label>实际到账 / 账户净值 · USD<input id="nav" type="number" placeholder="按首次换汇估算" min="1"></label>
+<label>账户历史高点 · 现金流调整后<input id="peak" type="number" placeholder="空仓首次按当前净值" min="1"></label>
+<label>近期用款预留 · 不参与买入<input id="protected" type="number" min="0" value="0"></label>
+<label>组合方案<select id="style"><option value="focus">原策略 75% ＋ 谷歌和英伟达倾斜</option><option value="weight">原策略 · 基础与趋势</option></select></label>
+<label>20% 回撤目标 · 预留 2 个百分点<select id="mode"><option value="reserve">严格预算 · 按股票全部损失</option><option value="stress">压力试算 · 按股票下跌 60%</option></select></label>
+<label>预计 / 实际到账日 · 美东<input id="funding" type="date" min="2026-12-31" value="2026-12-31"></label>
+<label>资金状态<select id="funded"><option value="0">待入金 · 只看预演</option><option value="1">已到账 · 按月末收盘复核</option></select></label>
+<label>计划进度<select id="phase"><option value="1">首批 · 累计 50%</option><option value="2">第二批 · 累计 75%</option><option value="3">第三批 · 累计 100%</option></select></label>
+<details><summary>录入已有持仓 · 美元市值</summary><div id="holds"></div></details>
+<p class="note">回撤按账户美元净值相对历史高点计算。初始按空仓，资金期限未确认。先扣出近期必用款，预留与风险现金可重叠。刷新网页会重置参数。</p></section>
+<section id="stress"></section></aside></div></main>
+<main id="value" hidden>
+<section><div class="split"><h2>估值排名</h2><select id="mix" aria-label="估值权重"><option value="mix">PE 50% · PS 30% · PB 20%</option><option value="pe">只看 PE</option><option value="noBook">PE 62.5% · PS 37.5%</option></select></div>
+<div id="compare"></div><div id="ranking"></div></section>
+<section id="valueTest"></section>
+<section id="options"><div class="split"><h2>TSLA · 到期盈亏实验</h2><span class="tag amber">历史报价 · 仅演示</span></div>
+<p id="terms"></p><label for="expiry">假设到期股价　<b id="underlying"></b></label><input id="expiry" type="range" min="0" max="800" step="5" value="420"><div id="payoff"></div></section></main>
+<main id="all" hidden><section><div class="split"><h2>25 家科技与智能汽车企业</h2><select id="sort" aria-label="排序"><option value="weight">原策略权重</option><option value="focus">倾斜后权重</option><option value="score">综合得分</option><option value="growth">营收增长</option><option value="half">半年收益</option><option value="vol">低波动优先</option></select></div>
+<p>营收与营业利润率来自各自最近可比的 SEC 年报或季报。股价信号按美元复权价计算，市盈率为粗估。点击公司查看明细。</p><div id="pool"></div></section></main>
+<main id="test" hidden><section id="perf"></section><section id="method"></section></main>
+<main id="audit" hidden><section id="sources"></section></main>
+<footer>仅供研究与情景测算　·　不接券商，不自动下单　·　历史回撤不能保证未来损失上限</footer></div>
+<dialog id="dialog"><div class="split"><h2 id="name"></h2><button id="close" aria-label="关闭详情">✕</button></div><div id="detail"></div></dialog></body></html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>R2 · 科技股因子实验室</title>
+<style>
+:root{--ink:#122f3d;--muted:#506674;--paper:#f3f5f5;--line:#d9e4e5;--teal:#006c64;--red:#a34523}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px/1.65 system-ui,"Microsoft Yahei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:32px 20px}header,section{padding:24px 30px;border:1px solid var(--line);background:white;border-radius:15px;margin-bottom:18px}
+header{background:#112f3d;color:white;border:none;padding:32px}header p{color:#deedf2;max-width:840px}header small{font-weight:600;color:#9eddd4;letter-spacing:.08em}
+h1,h2,p{margin:6px 0 10px}h1{font-size:clamp(24px,4vw,35px);letter-spacing:.01em}h2{font-size:21px}p,.muted{color:var(--muted)}b{font-weight:650}
+.flex,.info{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.info{justify-content:flex-start;gap:20px;margin:20px 0}
+.info div{flex:1;min-width:125px;padding-left:14px;border-left:3px solid var(--line)}.info b{font-size:23px;display:block}small,footer{font-size:13px}select{border:1px solid #95aaaf;border-radius:7px;padding:7px 10px;background:white;color:var(--ink);font:inherit;max-width:100%}label{max-width:100%}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;padding:9px 10px;white-space:nowrap;border-bottom:1px solid var(--line)}th{font-weight:500;background:#eef3f4}td:first-child,th:first-child{text-align:left}
+.plus{color:var(--teal)}.minus{color:var(--red)}.note{margin-top:16px;background:#eef6f5;color:#1c4a4b;border-radius:8px;padding:14px 17px}
+#groups>div{display:grid;grid-template-columns:74px 1fr 92px;gap:10px;align-items:center;margin:8px 0}#groups span{position:relative;height:20px;background:#f3f5f6;border-radius:3px}#groups span:before{content:"";position:absolute;left:50%;height:100%;width:1px;background:#769599}
+#groups i{height:14px;position:absolute;top:3px;border-radius:2px}#groups b{text-align:right}
+a{color:var(--teal)}strong{color:var(--ink)}summary{cursor:pointer;color:var(--teal)}details{margin:15px 0}footer{padding:0 8px 20px;line-height:2}
+@media(max-width:650px){main{padding:12px}section,header{padding:18px 14px}.info{gap:12px}.info b{font-size:20px}#groups>div{font-size:13px;grid-template-columns:62px 1fr 72px}}
+</style></head>
+<body><main>
+<header><small id="stamp"></small><h1>模型选到了好公司，还是承担了更多风险？</h1>
+<p>先看一个特征与未来收益的关系，再看多个特征放进同一个模型后，能否区分同行。所有结果均为历史回放，无当期投资名单。账户回撤目标 20% 未在此验证。</p></header>
+<section><div class="flex"><h2>01　拆开一个因子</h2><label>持有期　<select id="h"><option value="1">1 个月</option><option value="3">3 个月</option><option value="6" selected>6 个月</option><option value="12">12 个月</option></select></label></div>
+<label>因子　<select id="name"></select></label>
+<p id="formula"></p><div class="info" id="ic"></div>
+<p id="sample"></p><h3>按因子值从低到高分组</h3>
+<p>每组相对当月可用公司等权收益的平均差，单位为百分点。中线为零。两端都较强时，普通 Rank IC 可能很小。</p>
+<div id="groups" aria-live="polite"></div>
+<details><summary>这些数字怎么算？</summary><p>每个月末给公司按因子排一次名，再按未来一段时间的复权收益排名。两组名次的相关系数就是该月 Rank IC。正值代表高因子值往往对应更高收益。两端 IC 则把因子名次换成它到中间名次的绝对距离。这里显示月度平均，不能当成上涨概率。</p>
+<p>每个因子只用当期有数值的股票。用下一交易日收盘到相应到期日收盘的总收益。不同因子的月份与公司可能不同，分组时并列的股票按平均名次分到同一组。</p></details>
+</section>
+<section><div class="flex"><h2>02　同一批股票，换模型比较</h2>
+<label>持有期　<select id="mh"><option value="6">6 个月</option><option value="1">1 个月</option></select></label></div>
+<p id="window"></p><div class="scroll"><table><thead><tr><th>模型</th><th>原始 IC</th><th>剔除行业</th><th>再剔除三项风险</th><th>前五 β 差</th><th>秩均方误差</th></tr></thead><tbody id="models"></tbody></table></div>
+<div class="note" id="readout"></div>
+<details><summary>怎么理解风险控制和对照组？</summary>
+<p>先看预测名次和实际收益名次的相关性。再分别减去行业能解释的部分，最后加入市场敏感度 β、日波动、规模的截面名次，计算残差之间的相关性。这是看到第一轮结果后追加的诊断。控制变量可能与有效信号重合，不能据此证明因果关系。</p>
+<p>前五 β 差表示历史模型前五名等权相对当月可用池等权的市场敏感度之差。数值为正表示对 SPY 更敏感。秩均方误差比较模型输出与真实中心化名次的偏差，越小越好。</p>
+<p>图网络利用同行的平均特征，打乱组保留分组大小，随机更换同行。普通网络使用相同的训练流程，不传递同行信息。结果为三次不同初始化的指标平均。行业为今天的静态分类，没有真实供应链边。</p></details>
+</section>
+<section><div class="flex"><h2>03　具体公司是否纳入模型？</h2><label>公司　<select id="stock"></select></label></div>
+<p id="coverage" aria-live="polite"></p>
+<p>覆盖数字包括尚未到期的观察日。估值使用股价乘以最近报告的稀释加权平均股数作为市值代理。股数来自季报单季或年报全年，与当日股数存在差异。营收标签有变化时不拼接同比，拆股单位不确定时不计算相应指标。无法核实的数据留空。</p>
+</section>
+<footer>观察池为事后选取的 25 家科技公司，有幸存者偏差。半年窗口高度重叠，回放区间此前已做过研究。没有历史同财年机构预期修正。未扣交易成本与税费。<br>
+<a href="report.md">完整报告</a>　<a href="panel.csv">公司与申报来源</a>　<a href="factors.csv">单因子明细</a>　<a href="models.csv">模型明细</a>　<a href="../../PROTOCOL.md">实验协议</a>　<a href="manifest.json">来源与摘要</a></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict'
+const el=id=>document.getElementById(id),d=JSON.parse(el('data').textContent)
+const num=v=>v==null?'—':(v>0?'+':'')+v.toFixed(3)
+const colored=v=>'<b class="'+(v>=0?'plus':'minus')+'">'+num(v)+'</b>'
+const metric=(label,value)=>'<div><small>'+label+'</small><b>'+value+'</b></div>'
+const opts=entries=>entries.map(([v,k])=>'<option value="'+v+'">'+k+'</option>').join('')
+el('stamp').textContent='USLAB　/　R2　·　离线研究　·　数据截至 '+d.day
+el('name').innerHTML=opts(d.factors.filter(r=>r.months===6).map(r=>[r.factor,r.category+' · '+r.formula]))
+el('name').value='momentum'
+el('stock').innerHTML=opts(Object.keys(d.stocks).map(t=>[t,t]))
+el('stock').value='GOOGL'
+function factor(){
+ const a=d.factors.find(r=>r.months===+el('h').value&&r.factor===el('name').value)
+ el('formula').textContent=a.formula+'　·　'+(a.joint?'联合模型输入':'仅单项检验')
+ el('ic').innerHTML=metric('平均 Rank IC',num(a.ic))+metric('两端 IC',num(a.tailsIC))+metric('正 IC 的月份',a.positive+' / '+a.periods)+metric('每月公司数',a.minN+'–'+a.maxN)
+ el('sample').textContent='从 '+a.start+' 至 '+a.end+'，包含所有已到期观察。'
+ const vals=[a.q1,a.q2,a.q3,a.q4,a.q5],max=Math.max(...vals.map(Math.abs))||1
+ el('groups').innerHTML=vals.map((v,i)=>{
+ const width=Math.abs(v)*50/max
+ return '<div><div>'+['最低组','第 2 组','中间组','第 4 组','最高组'][i]+'</div><span><i style="width:'+width+'%;left:'+(v<0?50-width:50)+'%;background:var(--'+(v<0?'red':'teal')+')"></i></span><b>'+(v==null?'—':(v>=0?'+':'')+(100*v).toFixed(2))+'</b></div>'
+ }).join('')
+}
+function compare(){
+ const rows=d.models.filter(r=>r.months===+el('mh').value),a=rows[0],r=rows.find(x=>x.model==='ridge')
+ el('window').textContent=a.start+' 至 '+a.end+'，每期 '+a.minN+'–'+a.maxN+' 家。'+a.periods+' 个滚动起点，最多 '+a.distinct+' 个互不重叠的持有期。每月只用收益已经结算的历史样本训练。'
+ el('models').innerHTML=rows.map(x=>'<tr><td>'+x.title+'</td>'+[x.ic,x.sectorIC,x.partialIC,x.betaGap].map(v=>'<td>'+colored(v)+'</td>').join('')+'<td>'+x.mse.toFixed(4)+'</td></tr>').join('')
+ el('readout').textContent='11 因子岭回归的原始 IC 为 '+num(r.ic)+'，控制行业、β、波动和规模后为 '+num(r.partialIC)+'。所有股票都预测为中间名次时，误差为 '+a.zeroMSE.toFixed(4)+'。请同时看排序和误差。'
+}
+function coverage(){
+ const t=el('stock').value,s=d.stocks[t]
+ el('coverage').textContent=t+' 在完成一年预热后的 '+s.all+' 次月末中有 '+s.covered+' 次满足全部 11 项输入要求。'+s.last+' 这期'+(s.missing.length?'未纳入，缺少 '+s.missing.join('、'):'具备全部输入')+'。'
+}
+el('h').onchange=el('name').onchange=factor
+el('mh').onchange=compare
+el('stock').onchange=coverage
+factor();compare();coverage()
+</script></body></html>

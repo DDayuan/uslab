@@ -1,0 +1,13 @@
+certifi==2026.11.20
+charset-normalizer==3.5.3
+exchange-calendars==4.13.4
+idna==3.22
+korean-lunar-calendar==0.4.0
+numpy==2.5.5
+pandas==3.0.6
+pyluach==2.3.0
+python-dateutil==4.0.0
+requests==2.34.2
+toolz==1.2.0
+tzdata==2026.6
+urllib3==2.8.1

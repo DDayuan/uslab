@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>衡远 · 基本面研究台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#172f38;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main,header>div{width:min(1440px,94%);margin:auto}
+header{background:#122f39;color:#fff;padding:20px 0}header>div,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header strong{font-size:20px}small,.muted,footer{color:#576d73;font-size:13px}header small{color:#c4ddd9}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em}h2{font-size:21px}h3{font-size:16px}b,strong{font-weight:650}a{color:#036555;text-underline-offset:3px}main{padding:24px 0}
+nav{display:flex;gap:6px;border-bottom:1px solid #d8e0dd;flex-wrap:wrap;margin:20px 0}nav button{background:none;border:0;border-radius:0;padding:12px 16px;font-weight:bold;border-bottom:3px solid transparent}nav button.active{color:#086d5b;border-color:#086d5b}
+button,select,input{color:inherit;border:1px solid #c5d5d1;border-radius:7px;background:white;padding:7px 10px;font:inherit}button,select{cursor:pointer}button:hover,button.chosen{background:#e0f3ed;color:#07584b}
+.box,.grid>article{background:#fff;border:1px solid #dce4df;border-radius:14px;padding:18px;min-width:0}section[hidden]{display:none}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));margin:14px 0}.grid>article strong{display:block;font-size:23px;line-height:1.5}
+.split{display:grid;grid-template-columns:minmax(345px,34%) 1fr;gap:18px;align-items:start}.list{max-height:810px;overflow:auto}.scroll{overflow:auto;max-width:100%}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;text-align:right;white-space:nowrap}th,td{border-bottom:1px solid #e9efeb;padding:9px 8px}th{color:#526863;background:#f0f5f1;font-size:13px;position:sticky;top:0;z-index:1}td:first-child,th:first-child{text-align:left}tr:hover,tr.pick{background:#e9f6f1}
+td button{padding:2px 6px;font-weight:650;font-size:14px}details{margin:12px 0}summary{color:#086554;cursor:pointer;font-weight:bold}
+.good{color:#006f60}.warn{color:#98401a}.note{border-left:3px solid #cd864a;background:#fff5e5;color:#71360c;padding:10px 14px;margin:14px 0}
+.pill{font-size:13px;border-radius:5px;padding:3px 7px;background:#e6f3ed;color:#086554;display:inline-block;margin:3px 5px 3px 0}
+hr{border:0;border-top:1px solid #e1e8e4;margin:18px 0}.box+.box{margin-top:16px}svg{width:100%;height:auto;display:block}.num{font-size:22px}footer{margin-top:26px}
+@media(max-width:980px){.split{display:block}.list{max-height:290px}.split>.box{margin-bottom:14px}.grid{gap:8px}.box,.grid>article{padding:12px}nav button{padding:8px 6px}}
+.list th,.list td{font-size:13px;padding:8px 4px}.list table{white-space:normal}.list td{white-space:nowrap}
+.list th{min-width:40px}.list td button{padding:2px 4px}
+@media(min-width:981px){.split{grid-template-columns:minmax(360px,34%) minmax(0,1fr)}}
+</style>
+<header><div><strong>衡远　/　量化基本面研究</strong><small id="stamp"></small></div></header>
+<main>
+<div class="flex"><h1>从财报到组合</h1><span class="pill">阶段 A　·　离线研究　·　美元</span></div>
+<div class="grid" id="overview"></div>
+<nav id="tabs"><button class="active">01　公司研究</button><button>02　指标验证</button><button>03　组合回测</button><button>04　月底复核</button></nav>
+<div id="context"></div>
+<section id="company">
+<div class="split"><aside class="box">
+<div class="flex"><h3>三条件实验排序</h3><select aria-label="研究范围" id="scope"><option value="25">原 25 家</option><option value="33">扩至 33 家</option></select></div>
+<div class="muted">选股票代码看原值。现金回报、增长和估值各自排名，先比较三项里最靠后的名次。名次越小越靠前。</div>
+<div class="list" id="roster"></div>
+<p class="muted">原池名次与扩池名次分开。标为 — 的资料缺失或不适用。核心三项缺数据时不进入当期实验排序。</p>
+</aside><article id="detail" class="box"></article></div>
+</section>
+<section id="factor" hidden>
+<div class="box"><div class="flex"><h2>哪些指标和未来收益同向</h2><div><select aria-label="回测样本" id="pool"><option value="25">25 家</option><option value="33">33 家</option></select>
+<select aria-label="持有月数" id="period"><option value="1">1 个月</option><option value="3">3 个月</option><option value="6" selected>6 个月</option><option value="12">12 个月</option></select></div></div>
+<p>每个月末给公司按指标排一次名，再看这些公司从下个交易日收盘起的回报排名。两列名次的相关系数就是 Rank IC。正值代表指标高的公司更常排在收益前列，0.10 不等于赚 10%。U 形关系可能被漏掉。</p>
+<div id="ic"></div>
+<details><summary>全部公式和检验口径</summary><div id="dictionary"></div></details></div>
+<div class="box" id="baseline"></div>
+</section>
+<section id="portfolio" hidden>
+<div class="box"><div class="flex"><h2>相同日期，比较不同组合</h2><div><select id="strategy" aria-label="回测组合"></select> <select id="mode" aria-label="图表类型"><option value="nav">净值</option><option value="dd">历史回撤</option></select></div></div>
+<div id="chart"></div><div id="model"></div>
+<div id="yearly"></div>
+<h3>全期组合对照</h3>
+<div class="scroll" id="performance"></div>
+<p class="muted">按月调回等权。首个交易日收盘换仓，旧持仓获得换仓日收益，新持仓从下一日开始承担涨跌。复权毛收益，未扣税、佣金、点差或滑点。总交易额是每次买卖额之和除以当时净值后累加，含首次投入。末日未清仓。后段以 2024 年末为起点。</p></div>
+<div class="box" id="dependency"></div>
+</section>
+<section id="review" hidden><div class="box" id="checklist"></div>
+<div class="box"><h2>个人情景试算</h2><p>自行填写假设，观察在历史路径里会发生什么。股票部分按月调回对应实验持仓，现金收益按零计算。这里的输入只存在当前页面，不影响任何公式、排序和研究结论。</p>
+<div class="flex"><label>组合 <select id="simulate" aria-label="情景组合"></select></label><label>股票占比 <input id="stock" type="number" min="0" max="100" step="any" placeholder="0 至 100" style="width:122px"> %</label><label>实际到账美元 <input id="usd" type="number" min="0" step="any" placeholder="选填" style="width:150px"></label></div>
+<div id="simulation"></div></div></section>
+<footer id="files"></footer>
+<footer>以前的研究报告（历史快照）　
+<a href="../../cashroa/output/20261216T002545-retry/index.html">R1 现金流回测</a>　
+<a href="../../factorlab/output/20261216T002545-retry/index.html">R2 因子实验</a>　
+<a href="../../relab/output/index.html">R3 公司关系</a>　
+<a href="../../revisions/output/index.html">R4 机构预期变化</a>　
+<a href="../../sources_lab/output/index.html">R5 历史数据源</a></footer>
+</main>
+<script id="data" type="application/json">__RESEARCH__</script>
+<script>
+'use strict';
+const R=JSON.parse(document.getElementById('data').textContent), el=id=>document.getElementById(id), put=(id,html)=>{el(id).innerHTML=html};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(v,n=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:n,minimumFractionDigits:n}):'—',pct=(v,n=1)=>Number.isFinite(v)?num(100*v,n)+'%':'—',usd=v=>Number.isFinite(v)?'$'+num(v):'—',bn=v=>Number.isFinite(v)?num(v/1e9):'—',inv=v=>v>0?num(1/v)+'×':'—';
+const link=(url,s)=>/^https:\/\//.test(url)?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(s)+'</a>':'';
+const table=(head,body)=>'<div class="scroll"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const card=(k,v,d)=>`<article><small>${k}</small><strong>${v}</strong><small>${d}</small></article>`;
+const note=v=>'<div class="note">'+v+'</div>', firms=R.companies, core=firms.filter(x=>x.core), models=R.models, f=R.formulas;
+const labels={quality:'经营现金回报',growth:'营收同比',value:'经营现金收益率'}, keys=R.coverage.keys;
+let ticker='NVDA';
+const views=['company','factor','portfolio','review'];
+function switchTo(i){
+ views.forEach((id,j)=>{el(id).hidden=i!==j;el('tabs').children[j].classList.toggle('active',i===j)});
+}
+[...el('tabs').children].forEach((b,i)=>b.onclick=()=>{switchTo(i);if(typeof window!=='undefined')window.location.hash=views[i]});
+if(typeof window!=='undefined'){
+ const route=()=>switchTo(Math.max(0,views.indexOf(window.location.hash.slice(1))));
+ window.addEventListener('hashchange',route);route();
+}
+const coverage=R.coverage;
+put('context',`<details style="margin:0 0 16px"><summary>15 项分别检验，3 项参与选股　·　组合回测 ${models[1].start} 至 ${models[1].end}</summary>
+<p>质量、成长和估值各选一个代表指标，先做一组可以复算的实验。15 项里有多项共用经营现金流或营收。若直接等权，同一笔现金流可能影响多次。三项中仍有两项共用经营现金流。</p>
+<p>在 25 家公司的 ${coverage.total} 条月末记录里，三项齐全有 ${coverage.selected} 条，15 项齐全有 ${coverage.complete} 条。这组三项事先选定，尚未验证其优于其他组合。下列 12 项只作单项检验和财报分析。</p>
+<b>参与选股</b>　${keys.map(k=>f[k][1]).join('、')}<br><b>仅作分析</b>　${Object.keys(f).filter(k=>!keys.includes(k)).map(k=>f[k][1]).join('、')}
+<p>指标检验的 1、3、6、12 个月是观察后续收益的期限。组合回测每月重新排名和调仓，交易了 ${R.trades.length} 次，收益按整个区间折算为复合年化。</p></details>`);
+put('stamp',`收盘 ${R.close}　/　采集完成 ${R.received.slice(0,16).replace('T',' ')} UTC`);
+const six=R.validation.find(x=>x.pool===25&&x.h===6&&x.key==='growth');
+put('overview',card('研究范围',core.length+' 家 ＋ '+(firms.length-core.length)+' 家',R.months+' 个月末 · '+Object.keys(f).length+' 个指标')+
+card('营收同比 · 未来六个月',num(six.ic,3)+' Rank IC',six.n+' 期，仅 '+six.independent+' 个非重叠窗口')+
+card('五家等权 · 最大回撤','<span class="warn">'+pct(models[1].dd)+'</span>','账户目标 '+pct(R.goal,0)+' · 历史超限 '+models[1].breaches+' 天')+
+card('下一次复核',R.review,'收盘后重算 · 当前无实盘权重'));
+function roster(){
+ const all=el('scope').value==='33', rows=all?[...firms].sort((a,b)=>(a.wide??999)-(b.wide??999)):core;
+ if(!all&&!core.some(x=>x.t===ticker))ticker='NVDA';
+ put('roster',table(['名次','代码','现金回报','营收同比','现金收益率'],rows.map(x=>[all?x.wide??'—':x.position??'—',`<button data-t="${x.t}" class="${ticker===x.t?'chosen':''}">${x.t}</button>`,pct(x.quality),pct(x.growth),pct(x.value)])));
+ el('roster').querySelectorAll('button').forEach(b=>b.onclick=()=>{ticker=b.dataset.t;roster();detail()});
+}
+el('scope').onchange=()=>{roster();detail()};
+function detail(){
+ const x=firms.find(a=>a.t===ticker),c=x.cons,g=x.guide,h=x.history,j=x.trend;
+ const warnings=[...(x.notes||[]),x.issue,x.unitIssue].filter(Boolean);
+ const ranks=x.ranks?keys.map(k=>[labels[k],pct(x[k],2),num(x.ranks[k],1),f[k][2]]):[];
+ let s=`<div class="flex"><h2>${x.t}　${x.name}</h2><b class="num">${usd(x.price)}</b></div>
+ <p><span class="pill">${x.industry}</span> ${x.business||'扩池观察，只校验历史财务与行情'}</p>
+ <small>${x.form||'申报待核'}　截至 ${x.end||'—'}　公开于 ${x.filed||'—'}　${link(x.url,'SEC 原件')}　${link(x.bridgeUrl,'衔接年报')}</small>
+ ${warnings.length?note(warnings.join(' ')):''}`;
+ if(x.ranks){
+ const order=keys.slice().sort((a,b)=>x.ranks[b]-x.ranks[a]);
+ s+=`<hr><h3>第一步　为什么排在第 ${x.position} 位</h3>${table(['指标','原值','25 家名次','计算'],ranks)}
+ <p>最靠后的是<b> ${labels[order[0]]} </b>。把名次从差到好排成（${order.map(k=>x.ranks[k]).join('，')}），先比第一个数，若相同再比较后面的数。扩池名次为 ${x.wide} / 33。</p>
+ <small>这条实验规则偏好三项都没有明显短板的公司。经营现金流用了两次，资本开支、预收款和存储周期都可能让它失真。没有计入股价跌幅、机构目标价或个人偏好。</small>`}
+ s+=`<hr><h3>原始报表与估值参照</h3>
+ <p>金额单位为十亿美元，除特别标注外均为过去 12 个月。经营现金流采用${x.method||'待核'}。本期营收同比用${x.form?.includes('10-K')?'全年':'单季'} ${bn(x.periodSales)} 对比去年同期 ${bn(x.priorSales)}。</p>
+ ${table(['营收','营业利润','净利润','经营现金流','购建固定资产','期末资产','稀释市值代理'],[[x.sales,x.operating,x.net,x.cfo,x.capex,x.assets,x.capital].map(bn)])}
+ <p class="muted">稀释市值代理为 ${usd(x.price)} × ${bn(x.splitShares)} 十亿股，用最近申报的加权平均稀释股数调整拆股。各类股票近似采用同一报价。${x.capex==null?'缺少同口径固定资产付款。':''}${x.productive!=null?'另披露取得生产性资产付款 '+bn(x.productive)+'，不替代固定资产项。':''}</p>
+ ${table(['历史市盈率代理','市销率代理','市现率代理','同组现金收益率中位数'],[[inv(x.earningsYield),inv(x.salesYield),inv(x.value),pct(x.peerMedian,2)+'（另 '+x.peers+' 家）']])}
+ ${h?`<p>历史 ${h.count} 个正现金流月末（${h.start} 至 ${h.end}），市现率不高于当前的比例为 ${pct(h.percentile)}。按当前每股经营现金流换算如下。</p>
+ ${table(['历史分位','25%','中位','75%'],[['市现率',...h.multiples.map(v=>num(v)+'×')],['对应价格',...h.prices.map(usd)]])}
+ <small>价格映射只回答“若回到过去的倍数会是多少”。它忽略业务结构和周期变化，无法给出合理价值或买入价。</small>`:'<p>现金流或股数不满足历史正倍数比较条件。</p>'}
+ <details><summary>展开全部 15 项指标及公式</summary>${table(['指标','数值','计算口径'],Object.entries(f).map(([k,v])=>[v[1],k==='turnover'?num(x[k])+' 次':pct(x[k],2),v[2]]))}</details>`;
+
+ if(c){
+ const range=x.span,delta=range?(c.sales<range[0]?'低于区间下沿 '+num(range[0]-c.sales):c.sales>range[1]?'高于区间上沿 '+num(c.sales-range[1]):'落在区间内'):'';
+ s+=`<hr><h3>第二步　市场预期与管理层说法</h3>
+ <p>${link(c.url,'Stock Analysis 预期表')} · 页面更新 ${c.date} · 抓取 ${c.received.slice(0,10)} · 首年 ${c.count} 位分析师。预期只用于当前对照。</p>
+ ${table(['财年截止','营收','增速¹','营业利润','净利润','自由现金流','EPS 美元','预期 PE'],[
+ [c.ends[0],num(c.sales),pct(c.sales/c.prior-1),num(c.op),num(c.net),num(c.fcf),num(c.eps),c.eps>0?num(x.price/c.eps)+'×':'—'],
+ [c.ends[1],num(c.next),pct(x.rawGrowth), '—','—','—',num(c.nextEps),c.nextEps>0?num(x.price/c.nextEps)+'×':'—']])}
+ <p class="muted">¹ 预期收入 ÷ 前一财年的收入 − 1，首年基数 ${num(c.prior)}。${c.adjusted?'EPS 为非 GAAP 口径。':'EPS 调整口径待核。'}预期 PE 用所示收盘价除以对应 EPS。金额单位为十亿美元，缺口留空，不填第三年。</p>
+ ${x.bulletin?`<p>${link(x.bulletin.url,x.bulletin.published+' 新公告')} · ${x.bulletin.period}　${x.bulletin.guide}</p>`:''}
+ <p>${link(g.url,g.published+' 管理层原披露')} · ${g.period}　${g.guide}</p>
+ <small>${x.check}。${x.bridge||''}</small>
+ ${range?`<p>可比营收区间为 ${num(range[0])} 至 ${num(range[1])}，机构 ${num(c.sales)}，${delta}。</p>`:''}
+ <p><b>独立的季节性基线</b>　${x.seasonal==null?'没有可匹配的本财年季报，暂不推算。':`假设剩余季度与去年同期收入相同，全年收入为 ${num(x.seasonal)}，比机构预期${x.difference>=0?'高':'低'} ${pct(Math.abs(x.difference))}。它不假设剩余季度继续增长，差距可用来衡量市场对后续增长的要求。`}</p>
+ ${j?`<p><b>预期修正观察</b>　${link(j.url,'GNG Research')} 截至 ${j.updated.slice(0,10)}，同一财年 EPS 从 90 天前的 ${num(j.ago90)} 变为 ${num(j.eps)}（${pct(j.change90)}）。这是单页回看，调整口径未确认，与上方来源分列，未参与排序或回测。</p>`:'<p>未找到同一预测期的修正记录。</p>'}
+ <hr><h3>第三步　需要验证的投资逻辑</h3><p>${g.driver}</p><p class="warn">重新评估的条件　${x.failure}</p>`}
+ put('detail',s)
+}
+function validateView(){
+ const a=R.validation.filter(v=>v.pool===+el('pool').value&&v.h===+el('period').value),g=a.find(v=>v.key==='growth');
+ put('ic',note(`${g.n} 个月度窗口中，从首个有效月开始只取 ${g.independent} 个互不重叠窗口。各期仍可能受同一市场环境影响。多指标、多周期同时比较，不能按表现挑最优参数。`)+
+ table(['指标','平均 IC','行业内 IC','正 IC 占比','早段','后段','非重叠均值','前五收益','后五收益','差值','有效记录'],a.map(x=>[f[x.key][1],'<b>'+num(x.ic,3)+'</b>',num(x.within,3),pct(x.positive),num(x.early,3),num(x.late,3),num(x.separate,3),pct(x.top),pct(x.bottom),num(x.spread*100,1)+' 个百分点',x.count+'/'+x.possible]))+
+ '<p class="muted">早段只计算 2024 年底前已完成的窗口，后段从 2025 年起建仓，跨界窗口只纳入全期。行业内 IC 先从指标排名和收益排名分别减去所在组的平均名次，再算相关性。单公司行业没有组内比较，尚未控制规模、市场敏感度等风险。</p><p>前五、后五按单项指标从高到低、从低到高，在每个起点分别等权持有到期，展示各期毛收益平均值。差值没有考虑做空成本，不能当成年化收益。</p>');
+}
+el('period').onchange=el('pool').onchange=validateView;
+put('dictionary',table(['类别','名称','公式'],Object.values(f))+'<p>默认使用滚动 12 个月，稀释市值代理等于股价乘以申报稀释加权平均股数，拆股后换算单位。缺少同口径输入的公司从该项剔除，保留负数。投入强度高低没有预设好坏。</p>');
+put('baseline',`<h2>能否估准全年营收</h2>
+<p>例子是读完二季报后，把今年上半年实际营收，加上去年下半年营收。等到当年年报公布，再计算 |估计值 ÷ 实际值 − 1|。表内对照是完全沿用去年全年。只取同口径、已结算的 25 家池内申报。</p>
+${table(['可用报告','公司','季报数','平均绝对百分比误差','误差中位数','对照误差均值','优于对照比例'],R.forecasts.map(x=>[x.q?'第 '+x.q+' 季报':'合计',x.firms,x.count,pct(x.error,2),pct(x.median,2),pct(x.baseline,2),pct(x.win)]))}
+<small>多个季度可能对应同一份年报。此处检验营收误差，不能说明能打败分析师或赚到股票超额收益。未找到符合全期时点要求的历史预期修正数据。</small>`);
+const options=models.map((m,i)=>`<option value="${i}">${m.label}</option>`);
+put('strategy',options.join(''));el('strategy').value='1';
+put('simulate',options.slice(0,3).join(''));el('simulate').value='1';
+function drawdown(values){
+ let peak=values[0];return values.map(v=>{peak=Math.max(peak,v);return v/peak-1});
+}
+function graph(i){
+ const dd=el('mode').value==='dd',colors=['#087668','#cf782f','#516795'],idx=[...new Set([i,6,7])],days=R.nav.days;
+ const series=idx.map(j=>dd?drawdown(R.nav.series[j]):R.nav.series[j]);
+ const hi=dd?0:Math.max(...series.flat()),lo=dd?Math.min(-R.goal,...series.flat()):0;
+ const X=k=>65+885*k/(days.length-1),Y=v=>16+205*(hi-v)/(hi-lo);
+ let svg='<svg viewBox="0 0 978 260" role="img" aria-label="历史路径比较" font-size="13" fill="#4a6267">';
+ for(let n=0;n<=4;n++){
+ const v=lo+n/4*(hi-lo),y=Y(v);
+ svg+=`<path stroke="#dfe8e4" d="M65 ${y}H950"/><text x="3" y="${y+5}">${dd?pct(v,0):num(v,1)}</text>`;
+ const k=Math.round(n/4*(days.length-1));
+ svg+=`<text text-anchor="middle" x="${X(k)}" y="244">${days[k].slice(0,7)}</text>`;
+ }
+ if(dd)svg+=`<path stroke="#b54d26" stroke-dasharray="5 5" d="M65 ${Y(-R.goal)}H950"/>`;
+ series.forEach((v,n)=>svg+=`<polyline fill="none" stroke="${colors[n]}" stroke-width="2.2" points="${v.map((a,b)=>X(b).toFixed(2)+','+Y(a).toFixed(2)).join(' ')}"/>`);
+ return svg+'</svg>'+idx.map((j,n)=>`<span style="color:${colors[n]}">● ${models[j].label}　</span>`).join('')+(dd?'虚线为 20% 回撤目标':'起点净值为 1');
+}
+const holdings=w=>Object.entries(w).map(([t,v])=>t+' '+pct(v,2)).join('　');
+function portfolio(){
+ const i=+el('strategy').value,m=models[i];
+ put('chart',graph(i));
+ const days=R.nav.days,series=R.nav.series,ids=[...new Set([i,6,7])],yearRows=[];
+ let first=0;
+ for(let k=0;k<days.length;k++){
+   if(k+1<days.length&&days[k+1].slice(0,4)===days[k].slice(0,4))continue;
+   yearRows.push([days[first]+' 至 '+days[k],...ids.map(j=>pct(series[j][k]/series[j][first]-1,2))]);
+   first=k;
+ }
+ put('yearly',`<h3>各年实际区间收益</h3><p>${m.start} 至 ${m.end}，${days.length} 个交易日，累计毛收益 <b>${pct(m.gain,2)}</b>，复合年化 <b>${pct(m.cagr,2)}</b>。每月更新持仓，按收盘净值计算。</p>`+
+ table(['起止收盘日',...ids.map(j=>models[j].label)],yearRows)+'<p class="muted">逐年收益没有年化。第一段从首次建仓起算，之后从上一年最后一个交易日的收盘净值起算，末段截至数据日。</p>');
+ put('model',`<div class="grid">${card('年化毛收益',pct(m.cagr),m.start+' 至 '+m.end)}${card('最大回撤',pct(m.dd),m.peak+' 到 '+m.low)}${card('突破目标的收盘日',m.breaches+' 天','滚动一年有 '+m.annualBreach+' / '+m.annualN+' 段超限')}</div>
+ <details open><summary>${m.label} · 等权研究样本</summary>
+ <p>上次回测调仓 ${m.last}　${holdings(m.prior)}</p>
+ <p>按 ${R.close} 截面重新计算　${holdings(m.preview)}</p>
+ ${note('以上比例用于模拟股票满仓。'+(m.dd>R.goal?'该历史路径曾突破账户回撤目标。':'历史结果不能保证未来回撤。')+'信号日和资金到账日仍需重新确认。')}</details>
+ <p>按每个可观察起点，持有一年与先空等一个月、再跟随同一策略至相同终点相比，等待胜出的比例为 ${pct(m.waitWin)}，平均收益差（等待减立即）为 ${num(100*m.waitDiff)} 个百分点。等待期间现金不计息。这些窗口高度重叠，不能据此预测月底买点。</p>`);
+}
+el('strategy').onchange=el('mode').onchange=portfolio;
+put('performance',table(['组合','年化毛收益','最大回撤','超限天数','后段年化','后段回撤','滚动一年最差收益','总交易额 / 净值'],models.map(x=>[x.label,pct(x.cagr),pct(x.dd),x.breaches,pct(x.late.cagr),pct(x.late.dd),pct(x.annualMin),num(x.turn)+'×'])));
+const minus=[...R.exclusions].sort((a,b)=>a.cagr-b.cagr);
+put('dependency',`<h2>去掉一家再算，会改变多少</h2><p>事后敏感性检查。每次从 25 家中永久移除一家，重新排名、调仓，再和剩余 24 家等权比较。移除 ${minus[0].excluded} 后五家组合年化最低，为 ${pct(minus[0].cagr)}。完整样本为 ${pct(models[1].cagr)}。这个差值包含替补公司的影响。</p>
+<details><summary>查看 25 次重算</summary>${table(['剔除','五家年化','其余池年化','五家最大回撤'],minus.map(x=>[x.excluded,pct(x.cagr),pct(x.universe),pct(x.dd)]))}</details>`);
+
+put('checklist',`<h2>到账前核对清单</h2><p>本页价格截至 ${R.close}，下一次月末观察为 <b>${R.review}</b>。若按同样回测约定，观察后的下一交易日是 <b>${R.trade}</b>。这是复核日历，不是预约交易。</p>
+<ol><li>确认美元实际到账金额和资金可用期限。如果一年内可能动用，先确定必须留用的金额。美元账户目标回撤为 20%，人民币换汇风险另计。</li>
+<li>月末收盘后重新采集，检查交易日完整性、双源收盘、公司披露和拆股。遇到新公告，先核对新旧期差异。</li>
+<li>逐家公司核对现金流的可持续性、资本开支和估值。核对管理层说法是否已兑现，记录与机构分歧。不能直接按回测榜单下单。</li>
+<li>核对下方情景的最差历史回撤、最近回撤以及行业集中度。未校准的买入价、盈利目标和账户仓位均留空。若错过月末，到账后使用新数据再评估。</li></ol>
+${note('25 家是今天选出的科技股，存在幸存者和样本选择偏差。扩池同样非随机。已经看过这段历史，分段和扩池都不能代替新数据下的前瞻跟踪。')}`);
+function simulate(){
+ const raw=el('stock').value,amount=el('usd').value,dollars=Number(amount),p=Number(raw)/100,i=+el('simulate').value;
+ if(!raw.trim())return put('simulation','<p>填写比例后才计算。没有默认的账户配置。</p>');
+ if(!(Number.isFinite(p)&&p>=0&&p<=1&&Number.isFinite(dollars)&&dollars>=0))return put('simulation',note('请输入 0 到 100 之间的比例和非负美元金额。'));
+ const m=models[i],nav=R.nav.series[i],trades=new Set(R.trades);
+ let base=1,ref=nav[0];
+ const path=nav.map((v,k)=>{
+   const value=base*((1-p)+p*v/ref);
+   if(trades.has(R.nav.days[k])){base=value;ref=v}
+   return value;
+ });
+ const dd=drawdown(path),worst=-Math.min(...dd);
+ const weights=Object.entries(m.preview).map(([t,w])=>[t,pct(w*p,2),amount?usd(dollars*w*p):'—']);
+ put('simulation',`<div class="grid">${card('个人历史情景 · 最大回撤',pct(worst,2),worst>R.goal?'曾突破目标':'未突破不能保证未来')}${card('累计毛收益',pct(path.at(-1)-1),m.start+' 至 '+m.end)}${card('超限收盘日',dd.filter(d=>d< -R.goal-1e-10).length+' 天','按月重设股票占比')}</div>
+ <p>下表仅按本次研究截面换算个人假设，历史曲线采用每个月当时的持仓。</p>${table(['情景','占账户','美元'],[...weights,['现金',pct(1-p,2),amount?usd(dollars*(1-p)):'—']])}`);
+}
+el('stock').oninput=el('usd').oninput=el('simulate').onchange=simulate;
+put('files',`<b>复算文件</b>　${[['companies','公司明细'],['validation','指标检验'],['factors','历史输入'],['monthly','每月 IC'],['seasonal','营收误差'],['weights','调仓'],['annual','滚动一年'],['nav','每日净值'],['prices','行情核对'],['exclusions','剔除测试']].map(([a,b])=>'<a href="'+a+'.csv">'+b+'</a>').join('　')}　<a href="manifest.json">来源与摘要</a>　<a href="../PROTOCOL.md">实验说明</a>
+<p>批次 ${R.id} · ${R.sessions} 个交易日 · 行情采用 Yahoo 与 Stock Analysis 交叉核验，原 25 家及 SPY 复核历史存档。两个网站可能共享上游。财务来源为 SEC Companyfacts，月末只使用此前已提交的年报及季报。— 表示缺数据或不适用。仅供研究。</p>`);
+roster();detail();validateView();portfolio();simulate();
+</script></html>

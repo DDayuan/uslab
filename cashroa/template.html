@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>衡远 · 现金流选股回测 R1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183d35;font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;background:#f1f5f2}header{background:#fff;border-bottom:1px solid #dae6df}.wrap{max-width:1130px;padding:0 24px;margin:auto}header .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}header b{font-size:19px}header a{font-size:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,32px);line-height:1.35}h2{font-size:20px}a{color:#077062;text-underline-offset:4px}article,details{background:white;border:1px solid #d9e5dd;border-radius:15px;padding:21px 24px;margin:17px 0}small,.note{font-size:14px;color:#576f68}p{margin-top:10px}.hero{background:#103f36;color:white;padding:25px}.hero p,.hero small{color:#d6e7e0}.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.tag{display:inline-block;font-size:13px;color:#d2efaf;border:1px solid #67977e;border-radius:6px;padding:3px 8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 6px}.hero .grid>div{border-left:2px solid #5e9b82;padding-left:13px}.grid b{display:block;font-weight:600;font-size:24px;color:#ddf6b1}.alert{background:#fff2d9;color:#7f491d;border-radius:9px;padding:12px 15px;margin:14px 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0;white-space:nowrap}th,td{padding:10px;text-align:right;border-bottom:1px solid #e5ede8}th{font-weight:500;background:#f3f7f4;color:#4b675d}td:first-child,th:first-child{text-align:left;background:#fff;position:sticky;left:0}th:first-child{background:#f3f7f4}tr:first-child td{font-weight:650}.bars{display:inline-block;height:7px;width:56px;background:#ebf2ee;border-radius:5px;margin-left:10px}.bars i{display:block;height:100%;background:#0c8e71;border-radius:5px}.pos{color:#08725e}.neg{color:#a23a30}input,button{font:inherit;border:1px solid #b3cbbf;border-radius:7px;padding:7px 12px;color:#173b31;background:#fff}input{max-width:158px}button{cursor:pointer;font-size:14px}.on{background:#195448;color:#fff;border-color:#195448}.tabs{justify-content:start;gap:6px}.chart{width:100%;display:block;margin-top:10px}.legend span{display:inline-block;margin:6px 18px 0 0;font-size:14px}.legend i{display:inline-block;width:12px;height:3px;margin:0 5px 4px 0}summary{font-size:17px;cursor:pointer;font-weight:600}.line{border-top:1px solid #dae5df;padding-top:14px;margin-top:16px}footer{padding-bottom:36px;overflow-wrap:anywhere}label{font-size:14px}strong{font-weight:650}
+@media(max-width:720px){.wrap{padding:0 11px}header b{font-size:16px}header .wrap{height:56px}.grid{grid-template-columns:1fr 1fr}.grid b{font-size:19px}.hero,article,details{padding:15px}th,td{padding:9px 7px}h2{font-size:18px}.hero .grid>div:last-child{grid-column:1/-1}.chart{min-width:580px}.tabs{gap:5px}button{padding:6px 8px}.bars{display:none}}
+</style></head><body>
+<header><div class="wrap"><b>衡远　<span class="note">现金流选股研究</span></b><a id="back" href="/">查看 F2 原始预期 ↗</a></div></header>
+<main class="wrap"><div id="stale"></div><article class="hero"><div class="row"><h1>如果月底开始，五只股票怎么买？</h1><span class="tag">R1 · 独立历史实验</span></div><p id="stamp"></p><div class="grid" id="numbers"></div><p id="timeline"></p></article>
+<article><div class="row"><h2>空仓起步 · 美元试算</h2><label>扣除近期必用款后　<input id="cash" type="number" min="0" step=".01" placeholder="填入美元金额"></label></div>
+<p class="note">每只占可投资金额的 4%，五只合计 20%。假设为美元净值历史高点保留 80% 现金。这里额外采用股票全损压力情景，20% 的回撤目标本身并不决定仓位。</p><div id="hold"></div><p id="money"></p>
+<p class="note">按收盘价和碎股估算。整股向下取整，差额留在现金。输入只在本页使用。实际成交价、费用、碎股及收盘订单可用性以券商为准。</p>
+<div class="alert" id="concentration"></div>
+<p>每月复核，用当时账户净值减去经出入金调整的历史最高净值的 80%，剩余正数才分给股票，按当期排名等额调整。月内波动、跳空、费用或持仓漂移仍可能突破目标。没有估值买入价或止损价。</p></article>
+<article><div class="row"><h2>历史检验 · 同一时期比较</h2><div class="tabs" id="period"><button data-p="holdout" class="on">留出期</button><button data-p="train">前段</button><button data-p="whole">全样本</button></div></div><p id="explain"></p><div id="stats"></div><p class="note" id="sens"></p>
+<div class="line row"><h2>一美元的历史净值</h2><div class="tabs" id="mode"><button class="on" data-k="_floor">保留现金</button><button data-k="">纯股票</button></div></div><div class="legend" id="legend"></div>
+<div class="scroll"><svg id="curve" class="chart" role="img" aria-label="五股、候选池、标普500三组全样本历史净值" viewBox="0 0 890 268"></svg></div><small>图和年度表使用完整样本，延续上年持仓。上面各阶段从当期首个执行日以空仓重新起算。</small><div id="years"></div></article>
+<article><h2>是否值得再等一个月？</h2><div id="timing"></div><p class="note">从每次次月首个交易日收盘开始，比较立即按当月规则持有和先持现金、下月再按最新排名参与。两边同一天结束。窗口彼此重叠，不能视为独立试验，不能由此断言最佳买入日。</p></article>
+<details><summary>查 25 家的财报证据和排名</summary><p>过去 12 个月经营现金流 ÷ 当期期末总资产。10-K 采用全年数字。季度采用直接披露的滚动全年数，或用上年全年加本年累计再减去年同期。金额单位为十亿美元。正数较高表示每单位资产带来的经营现金较多，未扣除资本开支，也没有考虑买入价格。</p><div id="pool"></div></details>
+<details><summary>查历史上每个月选了谁</summary><div id="trades"></div></details>
+<article><h2>哪些结论不能从回测中得出？</h2><p>只测试已披露的现金流规则，未把今天的机构预期或当前五股名单回填过去。历史上没有完整的机构预期快照，旧估值和买点无法验证。当前 25 家候选是事后选定，有幸存者偏差。由于更早的两只股票行情未通过全部核验，统一从 2022 年 3 月开始。</p><p>价格按已校验的美元日复权价，含分红再投入。每次只使用月末前已经提交的 SEC 10-K 或 10-Q，信号日当天披露也排除。次一交易日收盘模拟交易。现金收益按零，税费前，允许碎股。历史留出期仍属回溯，不是实盘记录。</p>
+<p class="note"><a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC 数据说明</a>　<a href="https://www.msci.com/eqb/methodology/meth_docs/MSCI_Fundamental_Data_Methodology_Mar2021.pdf">MSCI Cash ROA 口径</a>　<a href="https://www.nyse.com/trade/hours-calendars">交易日历</a>。本实验以滚动十二个月替代完整财年。它与 F2 预测分开，不改写买入条件，不连接券商。</p></article>
+<footer class="note" id="hash"></footer></main>
+<script type="application/json" id="study">__STUDY__</script><script>
+'use strict'
+const $=id=>document.getElementById(id),d=JSON.parse($('study').textContent),p=n=>(100*n).toFixed(2)+'%',f=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),u=n=>'$'+f(n),signed=n=>'<span class="'+(n<0?'neg':'pos')+'">'+(n>0?'+':'')+p(n)+'</span>'
+const table=(hs,rows)=>'<div class="scroll"><table><thead><tr>'+hs.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const pick=d.rows.filter(r=>d.holdings[r.t]),src=r=>'<a href="'+r.url+'" target="_blank" rel="noreferrer">'+r.t+'</a>',box=(k,x)=>'<div><small>'+k+'</small><b>'+x+'</b></div>'
+const expired=()=>Date.now()>=Date.parse(d.expires)
+if(location.protocol==='file:')$('back').href='http://127.0.0.1:8765/forward'
+$('stamp').textContent=d.day+' 美东收盘 · 过去 12 个月经营现金流相对总资产排名，按月复核。'
+$('numbers').innerHTML=box('初始股票 · 账户占比',p(d.goal))+box('初始现金 · 账户占比',p(1-d.goal))+box('首批候选',pick.map(r=>r.t).join(' · '))
+$('timeline').textContent='预计 '+d.review+' 美东收盘后复核。若已到账且名单不变，最早 '+d.execution+' 收盘按下表试算。若延迟到账，顺延到到账月末。'
+function cash(){
+ const n=Number($('cash').value),ok=n>0&&Number.isFinite(n)&&!expired()
+ let total=0,whole=0
+ $('hold').innerHTML=table(['公司','账户占比','目标美元','碎股估算','整股','收盘价','现金回报率'],pick.map(r=>{
+ const w=d.goal*d.holdings[r.t],v=Math.floor(n*w*100+1e-8)/100,q=Math.floor(v/r.close)
+ total+=v;whole+=q*r.close
+ return [src(r)+' '+r.name,p(w),ok?u(v):'—',ok?(Math.floor(v/r.close*1000)/1000).toFixed(3):'—',ok?q:'—',u(r.close),p(r.ratio)]
+ }))
+ $('money').textContent=ok?'按美元买入共 '+u(total)+'，留现金 '+u(n-total)+'。若只买整股共 '+u(whole)+'，留现金 '+u(n-whole)+'。':'输入实际可投资美元查看金额与股数。'
+}
+$('cash').oninput=cash
+function validity(){if(expired()){$('stale').innerHTML='<div class="alert">旧收盘快照，禁止当作当前指令。请等待最新报告再复核，本页金额计算已暂停。</div>';$('cash').disabled=true;cash()}}
+cash();validity();setInterval(validity,60000)
+const chips=pick.filter(r=>['MU','NVDA','AMD','QCOM','TXN','AVGO','INTC','AMAT','LRCX','KLAC'].includes(r.t))
+$('concentration').textContent='半导体与设备占账户 '+p(chips.reduce((s,r)=>s+d.goal*d.holdings[r.t],0))+'。行业景气逆转时可能一起下跌。财报发布后应检查是否已进入 10-Q 或 10-K。'
+function period(key){
+ const a=d.metrics[key]
+ $('explain').textContent=a.top5.start+' 至 '+a.top5.end+'。五股为主方案，四股和六股用于检验结果对数量的敏感程度。'
+ $('stats').innerHTML=table(['策略','累计回报','年化回报','最大回撤','回撤低点'],[['top5_floor','五股 · 保留现金'],['pool_floor','25 股等权 · 同规则'],['spy_floor','SPY · 同规则'],['top5','五股 · 满仓'],['pool','25 股等权 · 满仓'],['spy','标普 500 ETF · SPY'],['top4','四股 · 满仓'],['top6','六股 · 满仓'],['top5_fit','五股 · 训练期校准 '+p(d.calibration)]].map(([k,l])=>[l,signed(a[k].gain),signed(a[k].cagr),p(a[k].dd),a[k].low]))
+ $('sens').textContent='五股保留现金方案，若每笔成交单边成本为 1 个基点，累计回报 '+p(a.top5_floor.oneBp)+'。最后一行仅用于压力研究，取前段样本触及 20% 回撤的股票比例，之后固定比例再测。历史极值无法约束未来风险。'
+}
+function chart(mode){
+ const keys=['top5','pool','spy'].map(x=>x+mode),colors=['#00785b','#bd7326','#505cb0'],names=['五股','25 股等权','SPY'],v=keys.map(k=>d.curve.map(a=>a[d.curveNames.indexOf(k)+1])),lo=Math.min(...v.flat()),hi=Math.max(...v.flat()),x=i=>54+i*810/(d.curve.length-1),y=n=>228-(n-lo)*204/(hi-lo)
+ $('legend').innerHTML=names.map((n,i)=>'<span><i style="background:'+colors[i]+'"></i>'+n+'</span>').join('')
+ let svg=''
+ for(let i=0;i<=4;i++){const z=lo+(hi-lo)*i/4;svg+='<path stroke="#dfe8e3" d="M54 '+y(z)+' H864"/><text x="1" y="'+(y(z)+4)+'" font-size="14" fill="#5b7268">'+z.toFixed(2)+'</text>'}
+ d.curve.forEach((a,i)=>{if(!i||a[0].slice(0,4)!==d.curve[i-1][0].slice(0,4))svg+='<text x="'+x(i)+'" y="255" fill="#64756b" font-size="14">'+a[0].slice(0,4)+'</text>'})
+ $('curve').innerHTML=svg+v.map((line,j)=>'<polyline fill="none" stroke="'+colors[j]+'" stroke-width="2" points="'+line.map((z,i)=>x(i).toFixed(1)+','+y(z).toFixed(1)).join(' ')+'"/>').join('')
+ $('years').innerHTML=table(['年份 · 首尾非完整年',...names],d.yearly.map(a=>[a.year,...keys.map(k=>signed(a[k]))]))
+}
+for(const [id,attr,handler]of [['period','p',period],['mode','k',chart]])$(id).onclick=e=>{if(e.target.dataset[attr]===undefined)return;for(const b of $(id).children)b.classList.toggle('on',b===e.target);handler(e.target.dataset[attr])}
+period('holdout');chart('_floor')
+const w=d.windows
+$('timing').innerHTML='<p>五股纯股票策略的 '+w.length+' 个 12 个月窗口中，立即参与有 <strong>'+w.filter(x=>x.top5>x.wait).length+' 次</strong>胜过等一个月。买入后一年回报最低 '+p(Math.min(...w.map(x=>x.top5)))+'，期间最大回撤可达 '+p(Math.max(...w.map(x=>x.dd)))+'。保留现金情景重新起算的一年最低回报为 '+p(Math.min(...w.map(x=>x.floorGain)))+'。</p>'
+$('pool').innerHTML=table(['公司 · SEC','申报日','期末','经营现金','总资产','现金回报率','取数方式'],d.rows.map(r=>[src(r)+' '+r.name,r.filed,r.end,f(r.cfo/1e9),f(r.assets/1e9),p(r.ratio),r.annualUrl?'<a href="'+r.annualUrl+'">年报衔接</a>':'直接披露']))
+$('trades').innerHTML=table(['模拟执行日','持仓','保留现金情景股票占比'],d.ledger.map((v,i)=>[v.day,v.names.join(' · '),p(d.turns[i].stock)]).reverse())
+$('hash').textContent=d.version+' · '+d.id+' · 研究代码摘要 '+d.sourceCode
+</script></body></html>

@@ -1,0 +1,110 @@
+{
+  "recordedAt": "2026-12-21 13:19:24 UTC",
+  "method": "数字摘自官网季度列及展望，未保存整页。TSLA 实际值来自 2026 年第三季度发布的比较表，不能当作之前发布时的版本。",
+  "tsla_actual_source": "https://ir.tesla.com/_flysystem/s3/sec/000162828026066738/tsla-20261021-gen.pdf#page=7",
+  "tsla_actual_source_date": "2026-10-21",
+  "tsla_sell_side": [
+    {
+      "source": "https://ir.tesla.com/press-release/earnings-consensus-fourth-quarter-2025",
+      "published": "2026-01-22",
+      "target": "2025Q4",
+      "revenue_millions": 24493,
+      "gaap_eps": 0.3,
+      "adjusted_eps": 0.44,
+      "n_sales": 19,
+      "n_gaap": 19,
+      "n_adjusted": 17,
+      "event": "2026-01-28",
+      "actual_revenue_millions": 24901,
+      "actual_gaap_diluted": 0.24,
+      "actual_adjusted_diluted": 0.5
+    },
+    {
+      "source": "https://ir.tesla.com/press-release/earnings-consensus-first-quarter-2026",
+      "published": "2026-04-17",
+      "target": "2026Q1",
+      "revenue_millions": 21417,
+      "gaap_eps": 0.16,
+      "adjusted_eps": 0.33,
+      "n_sales": 20,
+      "n_gaap": 20,
+      "n_adjusted": 19,
+      "event": "2026-04-22",
+      "actual_revenue_millions": 22387,
+      "actual_gaap_diluted": 0.13,
+      "actual_adjusted_diluted": 0.41
+    },
+    {
+      "source": "https://ir.tesla.com/press-release/earnings-consensus-second-quarter-2026",
+      "published": "2026-07-17",
+      "target": "2026Q2",
+      "revenue_millions": 27584,
+      "gaap_eps": 0.36,
+      "adjusted_eps": 0.55,
+      "n_sales": 23,
+      "n_gaap": 23,
+      "n_adjusted": 21,
+      "event": "2026-07-22",
+      "actual_revenue_millions": 28236,
+      "actual_gaap_diluted": 0.32,
+      "actual_adjusted_diluted": 0.33
+    },
+    {
+      "source": "https://ir.tesla.com/press-release/earnings-consensus-third-quarter-2026",
+      "published": "2026-10-19",
+      "target": "2026Q3",
+      "revenue_millions": 28341,
+      "gaap_eps": 0.23,
+      "adjusted_eps": 0.45,
+      "n_sales": 23,
+      "n_gaap": 23,
+      "n_adjusted": 23,
+      "event": "2026-10-21",
+      "actual_revenue_millions": 28046,
+      "actual_gaap_diluted": 0.22,
+      "actual_adjusted_diluted": 0.48
+    }
+  ],
+  "nvda_management": [
+    {
+      "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx",
+      "published": "2026-02-25",
+      "target": "FY2027Q1",
+      "guide_revenue_millions": 78000,
+      "relative_band": 0.02,
+      "excludes_china_dc_compute": true,
+      "extra_week": false,
+      "actual_end": "2026-04-26"
+    },
+    {
+      "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2027/default.aspx",
+      "published": "2026-05-20",
+      "target": "FY2027Q2",
+      "guide_revenue_millions": 91000,
+      "relative_band": 0.02,
+      "excludes_china_dc_compute": true,
+      "extra_week": false,
+      "actual_end": "2026-07-26"
+    },
+    {
+      "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/default.aspx",
+      "published": "2026-08-26",
+      "target": "FY2027Q3",
+      "guide_revenue_millions": 108000,
+      "relative_band": 0.02,
+      "excludes_china_dc_compute": true,
+      "extra_week": false,
+      "actual_end": "2026-10-25"
+    },
+    {
+      "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+      "published": "2026-11-17",
+      "target": "FY2027Q4",
+      "guide_revenue_millions": 130000,
+      "relative_band": 0.03,
+      "excludes_china_dc_compute": true,
+      "extra_week": true,
+      "actual_end": null
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+"""US technology stock study."""

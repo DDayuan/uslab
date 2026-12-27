@@ -1,0 +1,78 @@
+{
+  "CRM": {
+    "url": "https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/default.aspx",
+    "published": "2026-12-02",
+    "period": "FY27 全年",
+    "guide": "公司预计总营收 462.5 至 464.0 亿美元，同比增长 11% 至 12%，其中 Informatica 并表贡献略超 3 个百分点。GAAP 营业利润率指引为 20%，自由现金流预计增长约 4% 至 5%。",
+    "driver": "用剔除 Informatica 后的订阅及支持收入增速检验原有客户扩张能否持续，同时留意现金流增速是否追上收入。",
+    "salesLow": 46.25,
+    "salesHigh": 46.4,
+    "salesYear": true,
+    "referenceFY": 2027
+  },
+  "ADBE": {
+    "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm",
+    "published": "2026-12-09",
+    "period": "FY27 全年",
+    "guide": "公司预计总营收 279 至 281 亿美元，GAAP 每股收益 21.25 至 21.45 美元。财年包含 53 周，公司估计多出的一周贡献约 5.2 亿美元收入。",
+    "driver": "公司预计创意业务订阅收入同比大致持平、期末年度经常性收入增长约 3%。剔除额外一周的贡献后跟踪 AI 产品带来的续费与新增收入。",
+    "salesLow": 27.9,
+    "salesHigh": 28.1,
+    "salesYear": true,
+    "referenceFY": 2027
+  },
+  "NOW": {
+    "url": "https://investor.servicenow.com/news/news-details/2026/ServiceNow-Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+    "published": "2026-10-28",
+    "period": "FY26 全年",
+    "guide": "公司预计全年订阅收入 157.8 至 157.9 亿美元，按固定汇率增长约 21%。该公告未给出总营收区间。第四季度预计订阅收入 42.45 至 42.55 亿美元、短期剩余履约义务同比增长 18.5%。",
+    "driver": "对照短期剩余履约义务与实际订阅收入，检验企业工作流产品的新增合同能否转化为持续收入。",
+    "salesLow": null,
+    "salesHigh": null,
+    "referenceFY": 2026
+  },
+  "INTU": {
+    "url": "https://investors.intuit.com/news-events/press-releases/detail/1331/intuit-reports-first-quarter-results-and-enters-agreement-to-sell-mailchimp-to-bending-spoons",
+    "published": "2026-11-19",
+    "period": "FY27 全年",
+    "guide": "公司预计总营收 230.81 至 233.65 亿美元，同比增长 8% 至 9%，GAAP 营业利润 74.08 至 74.90 亿美元。此口径未计拟出售 Mailchimp 的影响。",
+    "driver": "分别跟踪 QuickBooks 在线业务的提价与客户增长，以及 Credit Karma 收入。Mailchimp 出售完成后应改用可比口径。",
+    "salesLow": 23.081,
+    "salesHigh": 23.365,
+    "salesYear": true,
+    "referenceFY": 2027
+  },
+  "CSCO": {
+    "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m11/cisco-reports-first-quarter-earnings.html",
+    "published": "2026-11-12",
+    "period": "FY27 全年",
+    "guide": "公司预计总营收 748 至 758 亿美元，GAAP 每股收益 4.38 至 4.44 美元，并将来自超大规模云厂商的 AI 基础设施收入预期上调至 90 亿美元。",
+    "driver": "跟踪大型云客户的 AI 网络订单转化为收入的速度，以及新产品放量能否支持每股盈利。",
+    "salesLow": 74.8,
+    "salesHigh": 75.8,
+    "salesYear": true,
+    "referenceFY": 2027
+  },
+  "ANET": {
+    "url": "https://investors.arista.com/Communications/Press-Releases-and-Events/Press-Release-Detail/2026/Arista-Networks-Inc--Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+    "published": "2026-11-03",
+    "period": "2026 年第四季度",
+    "guide": "公司预计单季总营收 39 至 40 亿美元，非 GAAP 营业利润率 48% 至 49%，非 GAAP 稀释每股收益 1.26 至 1.30 美元。",
+    "driver": "跟踪面向 AI 集群的开放式网络架构能否带来持续订单，并核对非 GAAP 利润率与计入股权激励后的实际利润。",
+    "salesLow": 3.9,
+    "salesHigh": 4,
+    "salesQuarter": true,
+    "referenceFY": 2026
+  },
+  "PANW": {
+    "url": "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-reports-fiscal-first-quarter-2027-financial",
+    "published": "2026-11-18",
+    "period": "FY27 全年",
+    "guide": "公司预计总营收 145.2 至 145.7 亿美元，下一代安全业务年度经常性收入 114.75 至 115.25 亿美元，调整后自由现金流率 38%。",
+    "driver": "核对下一代安全业务续费、剩余履约义务及现金回收，区分并购贡献和内生增长，并单列股权激励与收购成本。",
+    "salesLow": 14.52,
+    "salesHigh": 14.57,
+    "salesYear": true,
+    "referenceFY": 2027
+  }
+}

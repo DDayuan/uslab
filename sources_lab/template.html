@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>R5 · 机构预期历史档案</title>
+<style>
+*{box-sizing:border-box}body{background:#eef3f3;color:#153646;margin:0;font:15px/1.62 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:26px 18px}section,header{border:1px solid #d6e1e4;border-radius:15px;background:white;margin-bottom:18px;padding:24px 28px}
+header{background:#113044;color:white}header p{color:#d3e5ee}header a{color:#9ae5d0;margin-right:18px}h1,h2,h3,p{margin:4px 0 12px}h1{font-size:clamp(22px,4vw,32px)}h2{font-size:21px}h3{font-size:17px;margin-top:16px}p,footer,small{color:#4a6270}header small{color:#a8dace;letter-spacing:.1em}
+.flex,.grid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}.grid{margin:16px 0;align-items:stretch}.grid div{background:#f0f6f5;flex:1;min-width:165px;border-left:3px solid #117768;padding:12px}.grid strong{display:block;font-size:24px}
+.scroll{overflow:auto;max-height:425px;margin:16px 0}table{width:100%;white-space:nowrap;text-align:right;border-collapse:collapse;font-size:14px}th,td{padding:9px;border-bottom:1px solid #d7e2e5}th{background:#e8f0f1;position:sticky;top:0}th:first-child,td:first-child{text-align:left}.attention{background:#fff3de;color:#814805}
+select{background:white;color:#143645;border:1px solid #9cb1bc;border-radius:7px;padding:8px;font:inherit}a{color:#126a61;text-underline-offset:3px}details{margin:15px 0}summary{color:#086158;cursor:pointer}.note{padding:12px 16px;background:#f3f6eb;border-radius:9px;margin:14px 0}.tag{color:#087163;font-weight:650}
+.bar{min-width:310px;margin:16px 0}.bar>div{display:grid;grid-template-columns:82px 1fr 78px;gap:8px;align-items:center;margin:8px 0}.bar span{height:20px;background:#edf3f3;position:relative}.bar i{height:100%;position:absolute;background:#158279;display:block}.bar b{text-align:right}
+footer{font-size:14px;line-height:2.1}footer a{margin-right:12px}
+@media(max-width:650px){main{padding:10px}header,section{padding:14px 12px}.grid div{min-width:115px}.grid strong{font-size:20px}.grid{gap:6px}.bar{min-width:0}}
+</style></head><body><main>
+<header><small>USLAB / R5　　2026-12-17　　离线来源核验</small><h1>历史预期，什么时候能看见？</h1>
+<p>比较同一财年的不同预测。四种证据分开看，不把网页中的历史回看当作过去每天的实时记录。</p>
+<a href="#ts">公告原文</a><a href="#trend">25 家 EPS 趋势</a><a href="#database">公开数据库</a><a href="#nv">BroadInvestor 核验</a></header>
+<section id="ts"><div class="flex"><h2>01　特斯拉对同一财年的四次汇总</h2>
+<label>观察指标　<select id="metric"></select></label></div>
+<p>四次公布的卖方预测均指向 2026 全年。每个指标的输入数量可能变化。点击日期可看公告原文。</p>
+<div class="bar" id="bars"></div><div id="units"></div><div id="annual" class="scroll"></div>
+<div class="note">观察卖方汇总时应同时看营收和盈利。公司整理的共识不代表特斯拉自身指引。图中每根柱独立对应一份公告，保留负值。</div></section>
+<section id="trend"><div class="flex"><h2>02　25 家公司的一致预期回看</h2>
+<label>公司　<select id="ticker"></select></label></div><p id="when"></p><div class="scroll" id="trends"></div>
+<p>美元 / 股。表中变动由显示值复算，可能与网页百分比有舍入差异。上调与下调分别列出页面的 30 天修订数。空白表示未见相应数据。没有确认 GAAP 口径，不与 R4 拼接。</p>
+<details><summary>查看全部 25 家的两个财年</summary><div class="scroll" id="all"></div></details></section>
+<section id="database"><h2>03　两套开源数据的时间差异</h2><div class="grid" id="coverage"></div>
+<div class="flex"><h3>按来源观察日查看 <span id="ticker2"></span></h3>
+<label>相对财年　<select id="term"><option value="+1y">次年 +1y</option><option value="0y">本年 0y</option></select></label></div>
+<p id="dbintro"></p><div class="scroll" id="dated"></div>
+<p>若公司在期间切换财年，同一个标签可能指向不同目标期。按公司、币种、日期和相对财年比较同一仓库的两张表，无法验证为历史实时快照。</p>
+<details><summary>全库未能相互核对的候选池记录</summary><div class="scroll" id="conflict"></div></details>
+<h3>按预测财年期末查看 <span id="ticker3"></span></h3><div class="scroll" id="ends"></div>
+<p>第二个数据库把财年目标放在 report_date 字段。缺少可靠的逐行观察日。不能据此推断分析师何时发布了预测。</p>
+<p><a href="https://huggingface.co/datasets/speb/financial-data" target="_blank" rel="noreferrer">speb 仓库 ↗</a>　<a href="https://huggingface.co/datasets/Joshua-Xia/yahoo-finance-data" target="_blank" rel="noreferrer">Joshua-Xia 仓库 ↗</a></p></section>
+<section id="nv"><h2>04　BroadInvestor 的英伟达财报抽查</h2><p id="filing"></p><div class="scroll" id="comparison"></div>
+<p id="ratio" class="note"></p><p>简报中的同一比例同时出现在全年和半年描述中，半年占比本次未复算。其它公司、期间和指标尚未核实。</p></section>
+<footer>本机独立研究。未参与回测或投资决策。特斯拉公告和 SEC 分部表留有数值摘录与链接，未保存完整网页。<br>
+<a href="tesla.csv">特斯拉</a><a href="trends.csv">EPS 趋势</a><a href="speb.csv">观察日表</a><a href="xia.csv">预测期表</a><a href="stats.csv">文件核验</a><a href="manifest.json">来源摘要</a><a href="../README.md">方法</a></footer>
+</main>
+<script id="data" type="application/json">__REPORT__</script><script>
+'use strict'
+const el=k=>document.getElementById(k),d=JSON.parse(el('data').textContent)
+const url=(s,t)=>'<a href="'+s+'" target="_blank" rel="noreferrer">'+t+' ↗</a>'
+const fmt=(v,n=2)=>v==null?'—':v.toFixed(n)
+const opt=(v,k)=>'<option value="'+v+'">'+k+'</option>'
+function table(id,header,rows){
+ const list=(a,cell)=>a.map(v=>'<'+cell+'>'+(v??'—')+'</'+cell+'>').join('')
+ const flag=r=>r.some(x=>['缺对照','不一致','口径冲突'].includes(x))
+ el(id).innerHTML='<table><thead><tr>'+list(header,'th')+'</tr></thead><tbody>'+rows.map(x=>'<tr class="'+(flag(x)?'attention':'')+'">'+list(x,'td')+'</tr>').join('')+'</tbody></table>'
+}
+const fields={adjusted:'非 GAAP EPS',gaap:'GAAP EPS',sales:'总营收',op:'营业利润',cfo:'经营现金流',capex:'资本支出',fcf:'自由现金流'}
+el('metric').innerHTML=Object.entries(fields).map(([k,v])=>opt(k,v)).join('')
+el('metric').value='adjusted'
+function tesla(){
+ const k=el('metric').value,n=['gaap','adjusted'].includes(k)?2:0
+ const rows=d.evidence.tesla.map(x=>({day:x.published,link:x.source,...x.fields[k]}))
+ const lo=Math.min(0,...rows.map(x=>x.mean)),hi=Math.max(0,...rows.map(x=>x.mean)),width=hi-lo||1
+ el('bars').innerHTML=rows.map(x=>'<div><small>'+x.day+'</small><span><i style="left:'+100*(Math.min(0,x.mean)-lo)/width+'%;width:'+100*Math.abs(x.mean)/width+'%;background:'+(x.mean<0?'#ad512e':'#157a71')+'"></i></span><b>'+fmt(x.mean,n)+'</b></div>').join('')
+ el('units').textContent=fields[k]+(n?' · 美元 / 股':' · 原始表内金额，未换算')+'　按公布日显示均值'
+ table('annual',['公告日','均值','中位数','标准差','输入数'],rows.map(x=>[url(x.link,x.day),fmt(x.mean,n),fmt(x.median,n),fmt(x.stdev,n),x.inputs]))
+}
+const names=[...new Set(d.trends.map(x=>x.t))]
+el('ticker').innerHTML=names.map(t=>opt(t,t)).join('')
+el('ticker').value='NVDA'; el('term').value='+1y'
+const columns=['代码','目标期末','90 天前','60 天前','30 天前','7 天前','当期 EPS','90 天变化','上调 / 下调']
+const trend=r=>[url(r.url,r.t),r.end,...[r.ago90,r.ago60,r.ago30,r.ago7,r.eps].map(x=>fmt(x)),r.change90==null?'—':fmt(r.change90*100)+'%',(r.up30??'—')+' / '+(r.down30??'—')]
+table('all',columns,d.trends.map(trend))
+const a=d.audit
+el('coverage').innerHTML=[['相对年度记录',a.annual],['同库核对一致',a.same['同库一致']],['同库缺对照或冲突',a.annual-a.same['同库一致']],['仅有财年期末',d.xia.length]].map(([s,v])=>'<div><small>'+s+'</small><strong>'+v+'</strong></div>').join('')
+el('dbintro').textContent='speb 覆盖 '+a.earliest+' 至 '+a.through+' 的 '+a.sourceDays+' 个日期标签。其中次年表覆盖全部 25 家的日期仅有 '+a.completeDays.join('、')+'。可切换上方公司选择器。'
+const dbcols=['公司','日期标签','相对年度','趋势表 EPS','预期表 EPS','对照']
+const dbrow=x=>[x.t,x.sourceDay,x.period,fmt(x.eps),fmt(x.otherEPS),x.comparison]
+table('conflict',dbcols,d.speb.filter(x=>x.comparison!=='同库一致').map(dbrow))
+function stock(){
+ const t=el('ticker').value,r=d.trends.filter(x=>x.t===t)
+ el('when').textContent='GNG Research　·　页面更新 '+r[0].updated.slice(0,10)+'　·　本地采集 '+r[0].collected.slice(0,10)+'。每行含五个回看值，仅有一次页面采集。'
+ table('trends',columns,r.map(trend))
+ el('ticker2').textContent=t;el('ticker3').textContent=t
+ table('dated',dbcols,d.speb.filter(x=>x.t===t&&x.period===el('term').value).map(dbrow))
+ table('ends',['公司','目标期末','90 天前','60 天前','30 天前','7 天前','当期 EPS'],d.xia.filter(x=>x.t===t).map(x=>[t,x.endDate,...[x.ago90,x.ago60,x.ago30,x.ago7,x.eps].map(y=>fmt(y))]))
+}
+const nv=d.evidence.nvidia
+el('filing').innerHTML=url(d.brief,'不绕得财报简报')+'　'+d.briefPublished+'　·　'+url(nv.source,'原始 10-K')+'　'+d.secFiled+' 提交'
+table('comparison',['FY2026 指标','单位','简报','SEC','对照'],d.comparison.map(x=>[x.name,x.unit,fmt(x.brief),fmt(x.sec),x.brief===x.sec?'一致':'口径冲突']))
+el('ratio').textContent='按全年口径，数据中心收入 '+nv.dataCenterMillion+' 百万美元 ÷ 营收 '+nv.totalMillion+' 百万美元 = '+fmt(100*nv.dataCenterMillion/nv.totalMillion)+'%。'
+el('metric').onchange=tesla
+el('ticker').onchange=el('term').onchange=stock
+tesla();stock()
+</script></body></html>

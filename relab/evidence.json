@@ -1,0 +1,343 @@
+{
+  "recordedAt": "2026-12-17 12:56:29 UTC",
+  "records": [
+    {
+      "id": "nv24",
+      "published": "2024-02-21",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+      "source": "SEC",
+      "title": "NVIDIA FY2024 10-K",
+      "locator": "Item 1 · Manufacturing / Competition",
+      "claims": [
+        {
+          "kind": "supply",
+          "from": "MU",
+          "to": [
+            "NVDA"
+          ],
+          "scope": "存储芯片",
+          "description": "英伟达明确向美光采购存储器，未披露美光份额。"
+        },
+        {
+          "kind": "competition",
+          "from": "NVDA",
+          "to": [
+            "AMD",
+            "INTC"
+          ],
+          "scope": "加速计算",
+          "description": "英伟达将两家公司列为 GPU 等加速计算方案的竞争者。"
+        },
+        {
+          "kind": "competition",
+          "from": "NVDA",
+          "to": [
+            "GOOGL",
+            "AMZN",
+            "MSFT"
+          ],
+          "scope": "云平台自研算力",
+          "description": "云服务商自研的硬件与软件可能与英伟达的加速计算平台竞争。"
+        },
+        {
+          "kind": "competition",
+          "from": "NVDA",
+          "to": [
+            "TSLA",
+            "AMD",
+            "AVGO",
+            "INTC",
+            "QCOM"
+          ],
+          "scope": "系统级芯片",
+          "description": "英伟达列出外部芯片厂商及自研芯片企业，特斯拉属于后者。"
+        },
+        {
+          "kind": "competition",
+          "from": "NVDA",
+          "to": [
+            "ANET",
+            "CSCO",
+            "AVGO",
+            "AMD",
+            "INTC"
+          ],
+          "scope": "网络互联",
+          "description": "英伟达在网络设备及互联产品类目下列出的竞争者。"
+        }
+      ],
+      "issuer": "NVDA",
+      "accn": "0001045810-24-000029"
+    },
+    {
+      "id": "nv26",
+      "published": "2026-02-25",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "source": "SEC",
+      "title": "NVIDIA FY2026 10-K",
+      "locator": "Item 1 · Manufacturing / Competition",
+      "claims": [
+        {
+          "kind": "supply",
+          "from": "MU",
+          "to": [
+            "NVDA"
+          ],
+          "scope": "存储芯片",
+          "description": "英伟达明确向美光采购存储器，未披露美光份额。"
+        },
+        {
+          "kind": "competition",
+          "from": "NVDA",
+          "to": [
+            "AMD",
+            "INTC"
+          ],
+          "scope": "加速计算",
+          "description": "英伟达将两家公司列为 GPU 等加速计算方案的竞争者。"
+        },
+        {
+          "kind": "competition",
+          "from": "NVDA",
+          "to": [
+            "GOOGL",
+            "AMZN",
+            "MSFT"
+          ],
+          "scope": "云平台自研算力",
+          "description": "云服务商自研的硬件与软件可能与英伟达的加速计算平台竞争。"
+        },
+        {
+          "kind": "competition",
+          "from": "NVDA",
+          "to": [
+            "TSLA",
+            "AMD",
+            "AVGO",
+            "INTC",
+            "QCOM"
+          ],
+          "scope": "系统级芯片",
+          "description": "英伟达列出外部芯片厂商及自研芯片企业，特斯拉属于后者。"
+        },
+        {
+          "kind": "competition",
+          "from": "NVDA",
+          "to": [
+            "ANET",
+            "CSCO",
+            "AVGO",
+            "AMD",
+            "INTC"
+          ],
+          "scope": "网络互联",
+          "description": "英伟达在网络设备及互联产品类目下列出的竞争者。"
+        }
+      ],
+      "issuer": "NVDA",
+      "accn": "0001045810-26-000021"
+    },
+    {
+      "id": "ms24",
+      "published": "2024-07-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+      "source": "SEC",
+      "title": "Microsoft FY2024 10-K",
+      "locator": "Item 1 · Intelligent Cloud / More Personal Computing · Competition",
+      "claims": [
+        {
+          "kind": "competition",
+          "from": "MSFT",
+          "to": [
+            "GOOGL",
+            "AMZN",
+            "META"
+          ],
+          "scope": "AI 产品",
+          "description": "微软列举其 AI 产品面临的竞争。"
+        },
+        {
+          "kind": "competition",
+          "from": "MSFT",
+          "to": [
+            "CSCO",
+            "PANW"
+          ],
+          "scope": "云安全",
+          "description": "微软在 Azure 安全服务中列出思科及 Palo Alto Networks。"
+        },
+        {
+          "kind": "competition",
+          "from": "MSFT",
+          "to": [
+            "IBM",
+            "ORCL"
+          ],
+          "scope": "数据库与商业智能",
+          "description": "微软在数据库、分析与数据仓库业务中列出 IBM 与甲骨文。"
+        },
+        {
+          "kind": "competition",
+          "from": "MSFT",
+          "to": [
+            "AAPL",
+            "GOOGL"
+          ],
+          "scope": "操作系统",
+          "description": "Windows 与苹果和谷歌的替代平台竞争。"
+        },
+        {
+          "kind": "competition",
+          "from": "MSFT",
+          "to": [
+            "GOOGL",
+            "META"
+          ],
+          "scope": "搜索与信息流广告",
+          "description": "微软将谷歌和 Meta 列为广告业务的竞争来源。"
+        },
+        {
+          "kind": "competition",
+          "from": "MSFT",
+          "to": [
+            "ADBE",
+            "IBM",
+            "ORCL"
+          ],
+          "scope": "开发工具",
+          "description": "微软列出的开发者软件领域竞争者。"
+        }
+      ],
+      "issuer": "MSFT",
+      "accn": "0000950170-24-087843"
+    },
+    {
+      "id": "cloud",
+      "published": "2024-03-18",
+      "url": "https://nvidianews.nvidia.com/news/google-cloud-ai-development",
+      "source": "issuer",
+      "title": "Google Cloud 与 NVIDIA 扩大合作",
+      "locator": "Vertex AI and Dataflow",
+      "claims": [
+        {
+          "kind": "deployment",
+          "from": "NVDA",
+          "to": [
+            "GOOGL"
+          ],
+          "scope": "Google Cloud GPU 服务",
+          "description": "Google Cloud 的 Vertex AI 当时已支持搭载 H100 和 L4 的实例。不能据此推算采购金额。"
+        }
+      ]
+    },
+    {
+      "id": "blackwell",
+      "published": "2024-03-18",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing",
+      "source": "issuer",
+      "title": "NVIDIA 发布 Blackwell 平台",
+      "locator": "Expected adoption",
+      "claims": [
+        {
+          "kind": "plan",
+          "from": "NVDA",
+          "to": [
+            "AMZN",
+            "GOOGL",
+            "META",
+            "MSFT",
+            "ORCL",
+            "TSLA"
+          ],
+          "scope": "Blackwell 预期采用",
+          "description": "英伟达当时列出的预期采用方。没有据此确认订单、付款或交付。"
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "published": "2026-02-17",
+      "url": "https://nvidianews.nvidia.com/news/meta-builds-ai-infrastructure-with-nvidia",
+      "source": "issuer",
+      "title": "NVIDIA 与 Meta 多代 AI 基础设施合作",
+      "locator": "News Summary / partnership",
+      "claims": [
+        {
+          "kind": "deployment",
+          "from": "NVDA",
+          "to": [
+            "META"
+          ],
+          "scope": "数据中心网络",
+          "description": "Meta 已使用 Spectrum-X 以太网技术扩展 AI 工作负载。"
+        },
+        {
+          "kind": "plan",
+          "from": "NVDA",
+          "to": [
+            "META"
+          ],
+          "scope": "Blackwell 与 Rubin 部署计划",
+          "description": "双方宣布多年合作，涉及未来 GPU 部署。此处不计已实现收入。"
+        }
+      ]
+    },
+    {
+      "id": "amd8",
+      "published": "2026-02-24",
+      "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000045/amd-20260223.htm",
+      "source": "filing",
+      "title": "AMD 8-K · Meta 采购安排",
+      "locator": "Item 1.01 · 2026-02-23 agreement",
+      "claims": [
+        {
+          "kind": "commitment",
+          "from": "AMD",
+          "to": [
+            "META"
+          ],
+          "scope": "Instinct GPU 首批采购",
+          "description": "Meta 承诺直接或经授权采购方购买首批相当于 1 GW 的产品。6 GW 与认股权证完全归属条件相关，不计作全部已承诺采购。"
+        }
+      ]
+    },
+    {
+      "id": "wire1",
+      "published": "2025-12-17",
+      "url": "https://www.investing.com/news/stock-market-news/exclusivegoogle-works-to-erode-nvidias-software-advantage-with-metas-help-4413223",
+      "source": "media",
+      "title": "路透 · 谷歌 TPU 的软件适配与 Meta",
+      "locator": "Google / PyTorch",
+      "claims": [],
+      "origin": "Reuters",
+      "story": "reuters-pytorch-20251217",
+      "event": "torch-tpu",
+      "mentions": [
+        "GOOGL",
+        "NVDA",
+        "META",
+        "AMD"
+      ],
+      "summary": "有关 TPU、PyTorch 与同行计算平台的报道，只记录正文提及。"
+    },
+    {
+      "id": "wire2",
+      "published": "2026-02-26",
+      "url": "https://www.investing.com/news/stock-market-news/google-signs-multibilliondollar-ai-chip-deal-with-meta-information-reports-4530214",
+      "source": "media",
+      "title": "路透 · 转述 Meta 与谷歌芯片租赁报道",
+      "locator": "Meta / AI chips",
+      "claims": [],
+      "origin": "Reuters",
+      "story": "reuters-meta-20260226",
+      "event": "meta-tpu-rental",
+      "mentions": [
+        "META",
+        "GOOGL",
+        "AMD",
+        "NVDA"
+      ],
+      "summary": "报道同时提到多家供应商，交易说法仅按媒体提及处理。"
+    }
+  ]
+}

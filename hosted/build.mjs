@@ -1,0 +1,15 @@
+import fs from 'node:fs'
+import {createHash} from 'node:crypto'
+const runner=fs.readFileSync('runner.zip')
+const base=fs.readFileSync('initial.json','utf8')
+const template=fs.readFileSync('template.html','utf8')
+const data=JSON.parse(base)
+if(data.version!=="F2"||data.rows.length!==25||!template.includes('__REPORT_JSON__')||data.rows.some(r=>Object.values(r.decisions).some(x=>x!==null)))throw Error('incomplete F2')
+const staticData=fs.readFileSync('study.json','utf8')
+const studyTemplate=fs.readFileSync('study.html','utf8')
+if(JSON.parse(staticData).id!==data.id||!studyTemplate.includes('__STUDY__'))throw Error('mismatched study')
+const source="const bundle='"+runner.toString('base64')+"', bundleSha='"+createHash("sha256").update(runner).digest("hex")+"', initial="+JSON.stringify(base)+", tpl="+JSON.stringify(template)+", research="+JSON.stringify(staticData)+", studyTpl="+JSON.stringify(studyTemplate)+";\n"+fs.readFileSync('worker.mjs','utf8')
+fs.mkdirSync('dist/server',{recursive:true})
+fs.mkdirSync('dist/.openai',{recursive:true})
+fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json')
+fs.writeFileSync('dist/server/index.js',source)

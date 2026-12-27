@@ -1,0 +1,214 @@
+{
+  "recordedAt": "2026-12-17 14:32:13 UTC",
+  "method": "按公开原文摘录数值，记录核对时刻；未存全文。",
+  "tesla": [
+    {
+      "t": "TSLA",
+      "source": "https://ir.tesla.com/press-release/earnings-consensus-fourth-quarter-2025",
+      "published": "2026-01-22",
+      "fy": 2026,
+      "fields": {
+        "sales": {
+          "mean": 104148,
+          "median": 104571,
+          "stdev": 5523,
+          "inputs": 19
+        },
+        "op": {
+          "mean": 5468,
+          "median": 5592,
+          "stdev": 2084,
+          "inputs": 19
+        },
+        "gaap": {
+          "mean": 1.47,
+          "median": 1.5,
+          "stdev": 0.48,
+          "inputs": 19
+        },
+        "adjusted": {
+          "mean": 2.03,
+          "median": 2.1,
+          "stdev": 0.36,
+          "inputs": 17
+        },
+        "cfo": {
+          "mean": 13838,
+          "median": 14057,
+          "stdev": 1715,
+          "inputs": 17
+        },
+        "capex": {
+          "mean": -10895,
+          "median": -11000,
+          "stdev": 1160,
+          "inputs": 17
+        },
+        "fcf": {
+          "mean": 2943,
+          "median": 3074,
+          "stdev": 2175,
+          "inputs": 17
+        }
+      }
+    },
+    {
+      "t": "TSLA",
+      "source": "https://ir.tesla.com/press-release/earnings-consensus-first-quarter-2026",
+      "published": "2026-04-17",
+      "fy": 2026,
+      "fields": {
+        "sales": {
+          "mean": 99832,
+          "median": 98965,
+          "stdev": 4701,
+          "inputs": 20
+        },
+        "op": {
+          "mean": 4464,
+          "median": 4096,
+          "stdev": 1915,
+          "inputs": 20
+        },
+        "gaap": {
+          "mean": 1.1,
+          "median": 1.18,
+          "stdev": 0.42,
+          "inputs": 20
+        },
+        "adjusted": {
+          "mean": 1.87,
+          "median": 1.85,
+          "stdev": 0.3,
+          "inputs": 19
+        },
+        "cfo": {
+          "mean": 13736,
+          "median": 13648,
+          "stdev": 1685,
+          "inputs": 19
+        },
+        "capex": {
+          "mean": -20320,
+          "median": -20143,
+          "stdev": 393,
+          "inputs": 19
+        },
+        "fcf": {
+          "mean": -6584,
+          "median": -6685,
+          "stdev": 1729,
+          "inputs": 19
+        }
+      }
+    },
+    {
+      "t": "TSLA",
+      "source": "https://ir.tesla.com/press-release/earnings-consensus-second-quarter-2026",
+      "published": "2026-07-17",
+      "fy": 2026,
+      "fields": {
+        "sales": {
+          "mean": 105221,
+          "median": 103953,
+          "stdev": 3680,
+          "inputs": 23
+        },
+        "op": {
+          "mean": 5538,
+          "median": 5369,
+          "stdev": 1075,
+          "inputs": 23
+        },
+        "gaap": {
+          "mean": 1.25,
+          "median": 1.22,
+          "stdev": 0.24,
+          "inputs": 23
+        },
+        "adjusted": {
+          "mean": 2.08,
+          "median": 2.05,
+          "stdev": 0.25,
+          "inputs": 21
+        },
+        "cfo": {
+          "mean": 15468,
+          "median": 14932,
+          "stdev": 2418,
+          "inputs": 22
+        },
+        "capex": {
+          "mean": -25319,
+          "median": -25051,
+          "stdev": 1839,
+          "inputs": 22
+        },
+        "fcf": {
+          "mean": -9852,
+          "median": -10551,
+          "stdev": 3245,
+          "inputs": 22
+        }
+      }
+    },
+    {
+      "t": "TSLA",
+      "source": "https://ir.tesla.com/press-release/earnings-consensus-third-quarter-2026",
+      "published": "2026-10-19",
+      "fy": 2026,
+      "fields": {
+        "sales": {
+          "mean": 107130,
+          "median": 106908,
+          "stdev": 2279,
+          "inputs": 23
+        },
+        "op": {
+          "mean": 2844,
+          "median": 2848,
+          "stdev": 862,
+          "inputs": 23
+        },
+        "gaap": {
+          "mean": 0.9,
+          "median": 0.9,
+          "stdev": 0.26,
+          "inputs": 23
+        },
+        "adjusted": {
+          "mean": 1.69,
+          "median": 1.67,
+          "stdev": 0.28,
+          "inputs": 23
+        },
+        "cfo": {
+          "mean": 15622,
+          "median": 14908,
+          "stdev": 2178,
+          "inputs": 20
+        },
+        "capex": {
+          "mean": -25354,
+          "median": -25546,
+          "stdev": 838,
+          "inputs": 21
+        },
+        "fcf": {
+          "mean": -9717,
+          "median": -9800,
+          "stdev": 2319,
+          "inputs": 20
+        }
+      }
+    }
+  ],
+  "nvidia": {
+    "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "accession": "0001045810-26-000021",
+    "end": "2026-01-25",
+    "table": "Revenue by specialized markets",
+    "dataCenterMillion": 193737,
+    "totalMillion": 215938
+  }
+}

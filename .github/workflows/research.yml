@@ -1,0 +1,83 @@
+name: US equity research
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 18 * * 1-5'
+      timezone: 'America/New_York'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: us-equity-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    if: github.event_name == 'workflow_dispatch' || vars.USLAB_SCHEDULE_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    env:
+      PYTHONUTF8: "1"
+      USLAB_CLOUD: "1"
+    steps:
+      - name: Require a private repository
+        if: github.event.repository.private != true
+        run: |
+          echo "::error::This workflow only runs in a private repository."
+          exit 1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Install locked dependencies
+        run: 'python -m pip install --disable-pip-version-check --only-binary=:all: --no-cache-dir -r requirements.lock'
+
+      - name: Check US session and private bundle
+        id: calendar
+        run: python -m cloud.release check
+
+      - name: Collect and verify a new market snapshot
+        if: steps.calendar.outputs.run == 'true'
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          if [[ -z "$SEC_USER_AGENT" ]]; then unset SEC_USER_AGENT; fi
+          python -m tech.server update
+
+      - name: Publish F2 sourced forecasts without estimated allocations
+        if: steps.calendar.outputs.run == 'true'
+        run: python -m forward.run
+
+      - name: Check freshness and prepare private audit trail
+        if: steps.calendar.outputs.run == 'true'
+        run: python -m cloud.release archive
+
+      - name: Save private source snapshot
+        if: steps.calendar.outputs.run == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: cloud/artifacts/snapshot-*.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 2
+
+      - name: Save private report
+        if: steps.calendar.outputs.run == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: cloud/artifacts/report/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Report any failure
+        if: failure()
+        run: |
+          echo "::error::Research did not pass. Do not use an older report as a current signal."
+          echo "本次未完成。请检查失败步骤的来源、日期和校验日志，旧报告只能回看。" >> "$GITHUB_STEP_SUMMARY"

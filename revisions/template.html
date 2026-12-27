@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>一致预期变化 · R4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f5;color:#163349;font:15px/1.65 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}main{width:min(1120px,100%);margin:auto;padding:26px 16px}header,section{background:white;border:1px solid #d3e1e4;border-radius:16px;padding:24px 26px;margin-bottom:18px}header{background:#142e40;color:white}header p{color:#c8dedf}h1,h2,p{margin:5px 0 12px}h1{font-size:clamp(23px,4vw,32px)}h2{font-size:20px}p,footer{color:#506672}select{color:#163349;font:inherit;border-radius:7px;border:1px solid #9cb1bc;padding:7px;background:white;max-width:100%}
+.row,#summary{display:flex;gap:15px;flex-wrap:wrap;align-items:center;justify-content:space-between}#summary div{flex:1;background:#f0f6f6;padding:12px 16px;border-radius:8px;min-width:95px}#summary strong{display:block;font-size:25px}
+.scroll{overflow:auto;max-height:490px;margin:16px 0}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}td,th{border-bottom:1px solid #d3e1e4;padding:10px 8px}th{position:sticky;top:0;background:#edf4f6}td:first-child,th:first-child{text-align:left}a,.pos{color:#096955}.neg{color:#a74424}.flag{background:#fff3de}#evidence{overflow-wrap:anywhere}code{font-size:12px}summary{cursor:pointer}.note{background:#f1f6f1;padding:12px 16px;border-radius:8px;margin:14px 0}footer{font-size:13px}button{background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;color:#14605b;font-weight:bold}small{letter-spacing:.06em}
+@media(max-width:680px){main{padding:12px}section,header{padding:16px}#summary,.row{gap:7px}#summary div{padding:8px;min-width:70px}}
+</style></head><body><main>
+<header><small>USLAB　/　R4　　研究记录</small><h1>机构对同一财年的预期变了吗？</h1>
+<p id="intro"></p>按美东实际采集日对照。汇总数字可能随样本变化，无法推断上调人数或持续趋势。</header>
+<section><div class="row"><h2>01　逐个财年比较</h2><select id="period" aria-label="比较期间"></select></div>
+<div id="summary"></div><p class="note" id="changes"></p>
+<div class="row"><label>范围　<select id="filter"><option>全部</option><option>有变化</option><option>未变</option><option>待核</option><option>NVDA / GOOGL / TSLA</option></select></label><span>营收单位为十亿美元，调整后 EPS 单位为美元 / 股。</span></div>
+<div class="scroll"><table><thead><tr><th>公司</th><th>财年</th><th>营收 · 前 → 后</th><th>差值</th><th>EPS · 前 → 后</th><th>差值</th><th>表内人数</th><th>状态</th></tr></thead><tbody id="table"></tbody></table></div>
+<p>点击代码查看原始数值和时间。表内人数仅对应首个预测财年。标为待核的公司不计入有变化或未变。冲突时保留本机读取值，暂停相应差值计算。</p></section>
+<section id="source"><div class="row"><h2>02　证据与版本</h2><select id="stock" aria-label="查看公司"></select></div>
+<div id="evidence"></div><p>来源为 Stock Analysis 公开页上的 S&amp;P Global Market Intelligence 汇总。第二访问路径共用同一来源。网页更新日期、预测对应的财年、实际采集时刻各有不同。</p></section>
+<section><h2>03　采集记录</h2><p id="log"></p><p>同日多次抓取在对照表只算一天。这里保留所有完整记录，失败批次不补数。仅历史研究，未生成买卖信号。</p></section>
+<footer><a href="changes.csv">下载逐项变化</a>　<a href="history.json">日对照记录</a>　<a href="manifest.json">摘要校验</a>　<a href="../README.md">方法与限制</a></footer></main>
+<script id="payload" type="application/json">__CONTENT__</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),d=JSON.parse($('payload').textContent)
+const opt=(v,s)=>'<option value="'+v+'">'+s+'</option>'
+const num=v=>v==null?'—':v.toFixed(2)
+const diff=v=>v==null?'—':v===0?'0.00':'<b class="'+(v>0?'pos':'neg')+'">'+(v>0?'+':'')+num(v)+'</b>'
+const show=a=>a.length?a.join('、'):'无'
+$('intro').textContent=d.days[0].day+' 至 '+d.days.at(-1).day+'　·　'+d.days.length+' 个观察日　·　'+Object.keys(d.names).length+' 家公司　·　本机离线'
+$('period').innerHTML=d.windows.map((w,i)=>opt(i,w.previous+' → '+w.day)).reverse().join('')||opt('-1','仅一个观察日')
+$('period').value=String(d.windows.length-1)
+$('stock').innerHTML=Object.keys(d.names).sort().map(t=>opt(t,t+' · '+d.names[t])).join('')
+$('stock').value='NVDA'
+$('filter').value='全部'
+$('log').textContent=d.days.map(x=>x.day+' 已核验 '+x.ids.length+' 批').join('。')+'。'+d.issues.map(x=>x.batch+' 未纳入，'+x.reason).join('。')
+function evidence(){
+ const t=$('stock').value,win=d.windows[+$('period').value]
+ const days=d.days.filter(a=>!win||a.day===win.day||a.day===win.previous)
+ $('evidence').innerHTML=days.map(a=>{
+ const p=a.pages[t], r=p.review
+ const vals=p.periods.map(y=>'FY'+y.year+'（截至 '+y.end+'）营收 '+num(y.sales)+'，EPS '+num(y.eps)).join('<br>')
+ const review=r?'另一路径读取值（本年营收、次年营收、本年 EPS、次年 EPS）　'+r.join(' / '):'无第二访问路径摘记'
+ return '<div class="note '+(p.hold?'flag':'')+'"><b>'+a.day+'　'+(p.hold||p.check)+'</b>　<a href="'+p.url+'" target="_blank" rel="noreferrer">来源页 ↗</a><br>'+vals+'<p>页面更新 '+p.updated+'　·　接收时间 '+p.received+'</p>'+review+'<details><summary>本机原件 SHA-256 和日内批次</summary><code>'+p.sha256+'</code><br>'+a.ids.join('、')+'</details></div>'
+ }).join('')
+}
+function draw(){
+ const w=d.windows[+$('period').value],f=$('filter').value
+ if(!w){$('changes').textContent='还没有可比较的第二个观察日。';evidence();return}
+ $('summary').innerHTML=Object.keys(w.summary).map(k=>'<div>'+k+'<strong>'+w.summary[k].length+'</strong></div>').join('')
+ $('changes').textContent='有变化　'+show(w.summary['有变化'])+'　　待核　'+show(w.summary['待核'])
+ const tr=[]
+ for(const r of w.rows){
+ const group=Object.keys(w.summary).find(k=>w.summary[k].includes(r.t))
+ if(f!=='全部'&&f!==group&&!(f.includes('/')&&['NVDA','GOOGL','TSLA'].includes(r.t)))continue
+ const values=[r.sales,r.eps].map(x=>'<td>'+num(x.old)+' → '+num(x.new)+'</td><td>'+diff(x.delta)+'</td>').join('')
+ const states=[...new Set([r.sales,r.eps].filter(x=>x.delta===null).map(x=>x.status))]
+ const status=states.join(' / ')||((r.sales.delta||r.eps.delta)?'有变化':'未变')
+ tr.push('<tr class="'+(group==='待核'?'flag':'')+'"><td><button data-key="'+r.t+'">'+r.t+'</button></td><td>FY'+r.year+'</td>'+values+'<td>'+(r.coverage==null?'—':(r.oldCoverage??'—')+' → '+r.coverage)+'</td><td>'+status+'</td></tr>')
+ }
+ $('table').innerHTML=tr.join('')
+ evidence()
+}
+$('table').onclick=e=>{if(e.target.dataset.key){$('stock').value=e.target.dataset.key;evidence();$('source').scrollIntoView()}}
+$('filter').onchange=$('period').onchange=draw
+$('stock').onchange=evidence
+draw()
+</script></body></html>

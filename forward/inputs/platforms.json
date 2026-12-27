@@ -1,0 +1,85 @@
+{
+  "GOOGL": {
+    "url": "https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx",
+    "published": "2026-10-28",
+    "period": "2026 全年及 2027 展望",
+    "guide": "2026 年资本开支预计 1,950 至 2,050 亿美元，2027 年预计显著增加。租用第三方算力短期会拖累云业务利润率。未核验到集团全年营收区间。",
+    "driver": "三季度 Google Cloud 待履约订单为 5,610 亿美元，管理层预计未来 24 个月确认略高于 55%。关注订单转化、TPU 对外销售和云利润率，机器人商业化单独验证。",
+    "salesLow": null,
+    "salesHigh": null,
+    "referenceFY": 2026
+  },
+  "TSLA": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+    "published": "2026-10-22",
+    "period": "2026 全年",
+    "guide": "10-Q 预计全年资本开支超过 200 亿美元，前三季实际约 130.1 亿美元。未核验到集团全年营收区间。",
+    "driver": "将汽车与储能现金流同 FSD、Robotaxi 和 Optimus 商业化分开评估。跟踪外部客户付费、单位运行成本及硬件量产所需资金。",
+    "salesLow": null,
+    "salesHigh": null,
+    "referenceFY": 2026
+  },
+  "AAPL": {
+    "url": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+    "published": "2026-11-02",
+    "period": "FY2026 Q4 业绩及 FY2027 展望",
+    "guide": "该季官方业绩新闻稿没有列明 FY2027 Q1 或全年集团收入区间，电话会数字未获一手文字核验。FY2026 Q4 实际营收 1,145 亿美元，同比增长 12%。",
+    "driver": "服务收入创新高。四季度毛利率 47.9% 中约 1 个百分点来自关税退款，跟踪剔除退款后的毛利和新机换购需求。",
+    "salesLow": null,
+    "salesHigh": null,
+    "referenceFY": 2027
+  },
+  "MSFT": {
+    "url": "https://www.microsoft.com/en-us/Investor/events/fy-2027/earnings-fy-2027-q1",
+    "published": "2026-10-28",
+    "period": "FY2027 Q2",
+    "guide": "集团收入预计 960 至 971 亿美元，同比增长 18% 至 19%。按固定汇率计算 Azure 收入预计增长 49% 至 50%，Microsoft Cloud 毛利率预计约 65%。",
+    "driver": "核对新增算力交付节奏与单位收入，关注 Azure 扩张、Copilot 付费转化和折旧对云业务毛利的影响。",
+    "salesLow": 96,
+    "salesHigh": 97.1,
+    "salesQuarter": true,
+    "referenceFY": 2027
+  },
+  "AMZN": {
+    "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+    "published": "2026-10-29",
+    "period": "2026 Q4 及全年资本支出",
+    "guide": "第四季度净销售额预计 2,400 至 2,470 亿美元，营业利润 285 至 335 亿美元。2026 年全年现金资本开支预计约 2,200 亿美元。",
+    "driver": "检验 AWS 业务增长与营业利润能否支撑数据中心投入，同时跟踪零售履约成本和广告收入增长。",
+    "salesLow": 240,
+    "salesHigh": 247,
+    "salesQuarter": true,
+    "referenceFY": 2026
+  },
+  "META": {
+    "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+    "published": "2026-10-21",
+    "period": "2026 Q4 及全年支出",
+    "guide": "第四季度收入预计 730 至 760 亿美元。全年费用预计 1,750 至 1,790 亿美元，包含三季度法律费用。资本开支含融资租赁本金约 1,350 至 1,450 亿美元。",
+    "driver": "跟踪广告展示量、单价及 Reality Labs 亏损，区分一次性法律费用和持续性算力支出。公司未给出 2027 全年营收指引。",
+    "salesLow": 73,
+    "salesHigh": 76,
+    "salesQuarter": true,
+    "referenceFY": 2026
+  },
+  "ORCL": {
+    "url": "https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/",
+    "published": "2026-12-14",
+    "period": "FY2027 Q3 及全年",
+    "guide": "按美元计，第三季度营收预计同比增长 36% 至 40%。全年营收预计超过 900 亿美元，非 GAAP 每股收益超过 8.10 美元，资本开支预计 900 至 950 亿美元。全年收入只有下限。",
+    "driver": "公司预计 FY2027 下半年自由现金流约为负 50 亿美元，FY2028 下半年转正。跟踪客户预付款、供应商融资和增发摊薄。",
+    "salesLow": null,
+    "salesHigh": null,
+    "referenceFY": 2027
+  },
+  "IBM": {
+    "url": "https://newsroom.ibm.com/2026-10-21-IBM-RELEASES-THIRD-QUARTER-RESULTS",
+    "published": "2026-10-21",
+    "period": "2026 全年",
+    "guide": "固定汇率口径营收预计同比增长 4% 至 5%，公司口径自由现金流预计同比增加超过 10 亿美元。没有给出美元营收绝对区间。",
+    "driver": "分别核验软件业务增速、咨询订单与基础设施更新周期。公司口径自由现金流应与模型口径单独对照。",
+    "salesLow": null,
+    "salesHigh": null,
+    "referenceFY": 2026
+  }
+}

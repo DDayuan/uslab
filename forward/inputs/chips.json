@@ -1,0 +1,114 @@
+{
+  "NVDA": {
+    "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx",
+    "published": "2026-11-17",
+    "period": "2027 财年第四季度",
+    "guide": "营收 1,300 亿美元，上下浮动 3%，GAAP 毛利率 71% 至 72%。本季多一周，指引未计中国数据中心计算收入。",
+    "driver": "数据中心采购进度和新平台切换成本决定利润率，环比增长需调整本季多出的一周。",
+    "salesQuarter": true,
+    "salesLow": 126.1,
+    "salesHigh": 133.9,
+    "referenceFY": 2027
+  },
+  "AVGO": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm",
+    "published": "2026-12-09",
+    "period": "2027 财年第一季度",
+    "guide": "总营收约 387 亿美元，其中 AI 半导体约 260 亿美元，非 GAAP 营业利润率约 66%。公司只给单点预期。",
+    "driver": "拆分定制芯片、网络和软件收入，核对 AI 芯片放量时经营现金流能否跟上利润增长。",
+    "salesQuarter": true,
+    "salesLow": null,
+    "salesHigh": null,
+    "salesPoint": 38.7,
+    "referenceFY": 2027
+  },
+  "AMD": {
+    "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results",
+    "published": "2026-11-03",
+    "period": "2026 年第四季度",
+    "guide": "营收约 170 亿美元，上下浮动 3%，非 GAAP 毛利率约 55%。",
+    "driver": "关注 Instinct MI450 的规模交付和 EPYC 服务器处理器需求，检验数据中心放量能否改善利润率。",
+    "salesQuarter": true,
+    "salesLow": 16.49,
+    "salesHigh": 17.51,
+    "referenceFY": 2026
+  },
+  "QCOM": {
+    "url": "https://investor.qualcomm.com/files/content_files/FY2026-4th-Quarter-Earnings-Release.pdf",
+    "published": "2026-11-04",
+    "period": "2027 财年第一季度",
+    "guide": "总营收 104 亿至 112 亿美元，GAAP 稀释每股收益 1.03 至 1.23 美元。全年 50 亿美元目标仅指数据中心业务。",
+    "driver": "跟踪手机芯片业务承压程度、汽车及数据中心收入，以及提价对晶圆和封装成本上涨的抵消效果。",
+    "salesQuarter": true,
+    "salesLow": 10.4,
+    "salesHigh": 11.2,
+    "referenceFY": 2027
+  },
+  "TXN": {
+    "url": "https://www.ti.com/en-us/about-ti/newsroom/news-releases/2026/2026-10-21-ti-reports-third-quarter-2026-financial-results-and-shareholder-returns",
+    "published": "2026-10-21",
+    "period": "2026 年第四季度",
+    "guide": "营收 58 亿至 63 亿美元，每股收益 2.45 至 2.79 美元。",
+    "driver": "跟踪工业、汽车和数据中心需求。公司自由现金流口径含 CHIPS 法案补助，需要和扣除资本开支后的经营现金流分开看。",
+    "salesQuarter": true,
+    "salesLow": 5.8,
+    "salesHigh": 6.3,
+    "referenceFY": 2026
+  },
+  "INTC": {
+    "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results",
+    "published": "2026-10-29",
+    "period": "2026 年第四季度",
+    "guide": "营收 150 亿至 160 亿美元，GAAP 毛利率 37.1%，GAAP 稀释每股收益 0.10 美元。",
+    "driver": "跟踪数据中心及 AI 业务能否抵消 PC 放缓，并观察晶圆代工爬坡对毛利率的拖累。",
+    "salesQuarter": true,
+    "salesLow": 15,
+    "salesHigh": 16,
+    "referenceFY": 2026
+  },
+  "MU": {
+    "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/default.aspx",
+    "published": "2026-09-30",
+    "period": "2027 财年第一季度",
+    "guide": "营收 615 亿美元，上下浮动 15 亿美元，GAAP 毛利率约 85.95%，GAAP 稀释每股收益 37.84 美元，上下浮动 1 美元。",
+    "driver": "核对 DRAM 与 NAND 平均售价、出货量及扩产支出。按存储周期压力测试毛利率，避免将单季高毛利长期化。",
+    "salesQuarter": true,
+    "salesLow": 60,
+    "salesHigh": 63,
+    "referenceFY": 2027,
+    "reviewOn": "2026-12-17"
+  },
+  "AMAT": {
+    "url": "https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-announces-fourth-quarter-and-fiscal-year-2026",
+    "published": "2026-11-12",
+    "period": "2027 财年第一季度",
+    "guide": "总营收 111 亿美元，上下浮动 5 亿美元。非 GAAP 稀释每股收益 4.35 美元，上下浮动 0.20 美元。",
+    "driver": "区分晶圆制造设备和客户服务业务，检验先进制程及存储厂扩产能否带动设备交付。",
+    "salesQuarter": true,
+    "salesLow": 10.6,
+    "salesHigh": 11.6,
+    "referenceFY": 2027
+  },
+  "LRCX": {
+    "url": "https://newsroom.lamresearch.com/2026-10-21-Lam-Research-Corporation-Reports-Financial-Results-for-the-Quarter-Ended-September-27%2C-2026",
+    "published": "2026-10-21",
+    "period": "截至 2026 年 12 月 27 日的季度",
+    "guide": "营收 86 亿美元，上下浮动 4 亿美元，GAAP 营业利润率 40.5%，上下浮动 1 个百分点。",
+    "driver": "跟踪刻蚀与沉积系统销售、递延收入向交付的转化及客户支持收入的稳定性。",
+    "salesQuarter": true,
+    "salesLow": 8.2,
+    "salesHigh": 9,
+    "referenceFY": 2027
+  },
+  "KLAC": {
+    "url": "https://ir.kla.com/news-events/press-releases/detail/523/kla-corporation-reports-fiscal-2027-first-quarter-results",
+    "published": "2026-10-28",
+    "period": "2027 财年第二季度",
+    "guide": "总营收 47 亿美元，上下浮动 2 亿美元，GAAP 毛利率 61.8%，上下浮动 1 个百分点。",
+    "driver": "关注先进逻辑和存储芯片工艺复杂度提升，能否持续拉动检测、量测和过程控制设备需求。",
+    "salesQuarter": true,
+    "salesLow": 4.5,
+    "salesHigh": 4.9,
+    "referenceFY": 2027
+  }
+}

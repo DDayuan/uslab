@@ -1,0 +1,130 @@
+"""Scenario analysis. All group settings are research assumptions, never fitted returns."""
+from datetime import date
+from statistics import median
+from math import isfinite
+from feeds import ROOT,read
+from tech.market import UNIVERSE
+
+# cluster: members, mature P/E, P/FCF, earnings weight, annual hurdle, growth shock,
+#          margin shock, growth ceiling, cycle-normalized operating margin cap
+PROFILES={
+ "云与平台":("GOOGL META MSFT",22,24,.70,.11,.08,.045,.23,.46),
+ "企业软件":("ADBE CRM NOW INTU PANW",18,17,.60,.12,.07,.055,.16,.36),
+ "硬件服务":("AAPL IBM CSCO",18,18,.5,.105,.055,.035,.12,.34),
+ "算力芯片":("NVDA AMD AVGO",19,21,.65,.14,.18,.115,.36,.49),
+ "周期芯片":("QCOM TXN INTC MU",13,15,.70,.145,.15,.115,.125,.32),
+ "芯片设备":("AMAT LRCX KLAC",17,18,.60,.125,.11,.075,.19,.40),
+ "资本密集扩张":("AMZN ORCL",22,24,.75,.13,.10,.045,.20,.32),
+ "数据中心网络":("ANET",23,25,.55,.13,.12,.08,.23,.43),
+ "智能汽车":("TSLA",30,30,.7,.15,.13,.055,.22,.14)
+}
+GROUPS={t:k for k,v in PROFILES.items() for t in v[0].split()}
+REVIEWED=read(ROOT/'forward'/'inputs'/'reviewed.json')
+GUIDES={t:v for name in ('chips','software','platforms')
+        for t,v in read(ROOT/'forward'/'inputs'/(name+'.json')).items()}
+BASE_FY={t:(2026 if t in 'AMZN GOOGL META NOW AMD TXN INTC ANET IBM TSLA'.split() else 2027) for t in UNIVERSE}
+# Expire a hand-reviewed note when the referenced fiscal period changes or a new quarter is filed.
+GUIDED_END={"NVDA":"2026-10-25","AMD":"2026-09-26","TXN":"2026-09-30","INTC":"2026-09-26",
+            "ANET":"2026-09-30","AMZN":"2026-09-30","META":"2026-09-30"}
+def clip(a,x,b):
+    return min(b,max(a,x))
+
+def forecast(t,a,c,f,day):
+    g=GUIDES[t]
+    group=GROUPS[t]
+    _,pe,pfcf,weight,hurdle,shock,marginShock,ceiling,opCap=PROFILES[group]
+    price=a["close"]
+    if not (f["shares"]>0 and price>0 and f["sharesDate"]<=day):raise ValueError("股本不可用 "+t)
+    age=(date.fromisoformat(day)-date.fromisoformat(g["published"])).days
+    fresh=(0<=age<=100 and BASE_FY[t]==c["year"] and
+           (t not in GUIDED_END or f["filingEnd"]==GUIDED_END[t]))
+    if f["filingEnd"]!=REVIEWED[t]:fresh=False
+    if t=="MU" and day>="2026-12-17":fresh=False
+    # Do not invent an annual range from an interim quarter or a segment.
+    anchor=c["sales"]
+    bridge="按机构本财年收入作为起点，指引只用于复核。"
+    span=None
+    if fresh and g.get("salesYear"):
+        span=[g["salesLow"],g["salesHigh"]]
+        bridge="用公司全年营收指引中点作为起点。"
+    elif fresh and g.get("salesQuarter") and t in GUIDED_END and f.get("nineMonths"):
+        span=[g["salesLow"]+f["nineMonths"],g["salesHigh"]+f["nineMonths"]]
+        bridge="用 SEC 前九个月收入加公司末季指引中点。"
+    if span:anchor=sum(span)/2
+    if not fresh:bridge="旧指引已停用。仅展示机构起点的敏感性，暂缓入选。"
+    historical=(c["prior"]/c["history"][0])**(1/3)-1
+    implied=c["next"]/c["sales"]-1
+    growth=clip(-.08,.60*implied+.40*clip(-.1,historical,.30),ceiling)
+    # Keep the explicit goodwill of speculative businesses out of all base-case earnings.
+    marginMed=median(c["margins"])
+    consensusOp=c["op"]/c["sales"]
+    norm=clip(.01,.65*marginMed+.35*consensusOp,opCap)
+    current=clip(-.20,.5*c["margins"][-1]+.5*consensusOp,opCap+.10)
+    fcf0=clip(-.35,c["fcf"]/c["sales"],.55)
+    # Cash recovery constrained by mature operating profitability. No terminal multiple on negative cash.
+    fcfTarget=clip(-.10,.25*fcf0+.75*.8*norm,min(.45,norm*.98))
+    retention=clip(.45,c["net"]/c["op"],.80) if c["op"]>0 else .65
+    years=3+(date.fromisoformat(c["end"])-date.fromisoformat(day)).days/365.2425
+    routes=[]
+    for side in (-1,0,1):
+        revenue=anchor
+        path=[]
+        for j in range(1,4):
+            k=j/3
+            # Shift the annual growth path toward 4%, not a perpetual terminal growth assumption.
+            inc=growth*(1-.25*(j-1))+.04*.25*(j-1)+side*shock*(1-.2*(j-1))
+            revenue*=1+inc
+            op=(1-k)*current+k*norm+side*marginShock
+            cash=(1-k)*fcf0+k*fcfTarget+side*marginShock
+            path.append(dict(fy=c["year"]+j,sales=revenue,op=revenue*op,profit=revenue*op*retention,
+                             cash=revenue*cash,growth=inc,margin=op))
+        end=path[-1]
+        mult=1+side*.25
+        terminal=(max(0,end["profit"])*pe*weight+max(0,end["cash"])*pfcf*(1-weight))*mult/f["shares"]
+        pv=terminal/(1+hurdle)**years
+        routes.append(dict(path=path,terminal=terminal,pv=pv,annual=(terminal/price)**(1/years)-1,
+                           upside=terminal/price-1,discount=pv/price-1))
+    bear,base,bull=routes
+    # Exposure analysis is separate from estimated value. No implied probabilities.
+    margin=.25 if a["vol"]>.60 else .15
+    entry=base["pv"]*(1-margin)
+    loss=clip(0,1-bear["pv"]/price,1)
+    score=base["annual"]-.12*loss-.08*a["vol"]
+    blocks=[]
+    if not fresh:blocks.append("管理层指引待重核")
+    if not c["count"] or c["count"]<5:blocks.append("预期覆盖不足")
+    if price>base["pv"]:blocks.append("价格高于基准现值")
+    if base["path"][0]["profit"]<=0 or base["path"][-1]["cash"]<=0:blocks.append("盈利或现金流不足")
+    if a["vol"]>.90:blocks.append("近季波动超过 90%")
+    if not all(isfinite(x) for x in (entry,price,score,loss)):raise ValueError("估值无效 "+t)
+    return dict(t=t,name=a["name"],cluster=group,industry=a["group"],quote=price,
+                quoteSource="Yahoo + Stock Analysis" if a["nasdaq"] is None else "Yahoo + Nasdaq",
+                vol=a["vol"],recent=a["half"],guide=g,fresh=fresh,cons=c,actual=f,
+                anchor=anchor,span=span,bridge=bridge,history=historical,implied=implied,growth=growth,
+                current=current,norm=norm,fcf0=fcf0,fcfTarget=fcfTarget,opCap=opCap,ceiling=ceiling,
+                exitPE=pe,exitCash=pfcf,peWeight=weight,hurdle=hurdle,shock=shock,marginShock=marginShock,
+                years=years,routes=routes,entry=entry,margin=margin,loss=loss,score=score,blocks=blocks,retention=retention,
+                gap=base["path"][0]["sales"]/c["next"]-1,allocation=0.)
+
+def allocate(rows):
+    ordered=sorted(rows,key=lambda x:(-x["score"],x["t"]))
+    picks=[]
+    for r in ordered:
+        if r["blocks"]:continue
+        if sum(p["cluster"]==r["cluster"] for p in picks)>=2:r["blocks"].append("同类已选两家")
+        elif len(picks)>=5:r["blocks"].append("排序未进前五")
+        else:picks.append(r)
+    # Inverse-volatility sizing capped by all-loss and per-name stress budgets.
+    caps=[min(.045,.0225/max(.50,p["loss"])) for p in picks]
+    for _ in range(8):
+        available=.18-sum(p["allocation"] for p in picks)
+        active=[i for i,p in enumerate(picks) if p["allocation"]<caps[i]-1e-9]
+        if not active or available<1e-8:break
+        denom=sum(1/max(.20,picks[i]["vol"]) for i in active)
+        for i in active:
+            p=picks[i]
+            p["allocation"]=min(caps[i],p["allocation"]+available/max(.20,p["vol"])/denom)
+    for r in ordered:
+        r["qualified"]=bool(r["allocation"] and r["quote"]<=r["entry"])
+        r["risk"]=r["allocation"]*r["loss"]
+    return ordered
