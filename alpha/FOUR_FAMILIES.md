@@ -1,5 +1,9 @@
 # 四族评分试验 01
 
+> 后续研究更新（2026-12-28）。原验收流程未打开最终段。按用户要求，另用 `python -m alpha.regime_2026` 和 `python -m alpha.regime_offsets` 做了 2026 年风格回顾。该年已查看，不能再作为未知样本。未修改原验收记录、模型或衡远持仓。
+>
+> [分段汇总](output/regime_2026/analysis/comparison.csv) · [逐期](output/regime_2026/analysis/periods.csv) · [调仓起点敏感性](output/regime_2026/analysis/rotation.csv)。T−1 截至的 20 日涨跌定组，T+2 进场持有 20 日，单边千一。各半年重新起算，全年列连续调仓。行情到 12 月 24 日，尚未结算的持有期不计。20 个起点互有重叠。趋势组等权在上半年 20 个起点均领先，回调组下半年 17 个起点领先。两位专家相应为 20 和 16 个起点。没有据此设置切换规则。
+
 本地研究分支，独立于衡远每日模拟组合。按[设计稿](../docs/superpowers/specs/2026-12-28-uslab-four-family-scoring-design.md)执行。2025 下半年没有候选达到全部条件，2026 年验收未启动。旧版表现只作参考。
 
 ## 结果
