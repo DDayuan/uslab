@@ -19,7 +19,7 @@ class TestFamilyProposal(unittest.TestCase):
         self.days = pd.bdate_range("2024-01-02", periods=40)
         self.support = pd.DataFrame(True, index=self.days, columns=range(12))
         self.data = {}
-        self.diagnosis = dict(end="2024-02-26", target_family="risk", trap_profile={},
+        self.diagnosis = dict(end="2024-02-26", signal_end=str(self.days[-26].date()), target_family="risk", trap_profile={},
                               family_blame={}, delay_decay={}, yearly_stability=[])
         self.review = dict(delay_decay="late entry", value_or_crowding="crowded",
                            split_or_scale="changing units")
@@ -98,6 +98,11 @@ class TestFamilyProposal(unittest.TestCase):
         history = json.loads((self.folder / "history.json").read_bytes())
         self.assertIsNone(history[0]["trap_profile"]["missing"])
         server.assert_not_called()
+
+    def test_unsettled_days_cannot_influence_screen(self):
+        self.diagnosis['signal_end']=str(self.days[-26].date())
+        result=self.propose()
+        self.assertEqual(result['gates']['autocorrelation_days'],10)
 
     def test_single_trial_review_and_rebuild(self):
         self.support.iloc[:, 0] = False

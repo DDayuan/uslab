@@ -166,6 +166,7 @@ def diagnose(parts,data,op,days,holdings,metrics,yearly):
     decay={str(r['delay']):dict(rank_ic=r['rank_ic'],net_ir=r['net_ir']) for r in metrics}
     decay.update(ir_retention_d2_vs_d1=retention(ir[2],ir[1]),ir_retention_d5_vs_d2=retention(ir[5],ir[2]))
     return dict(start=str(op.index[days[0]].date()),end=str(op.index[-1].date()),
+                signal_end=str(op.index[days[-1]].date()),
                 errors=len(errors),winners=len(winners),comparison=int(h.comparison.sum()),
                 target_family=target,family_blame=table,trap_profile=profile,
                 delay_decay=decay,yearly_stability=yearly,promoted=False)

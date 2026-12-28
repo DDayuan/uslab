@@ -127,7 +127,11 @@ def _discovery(diagnosis, data, support):
     for year in re.findall(r'"year"\s*:\s*"?(\d{4})|"(20\d{2})"\s*:', raw):
         if int(year[0] or year[1]) > end.year:
             raise ValueError("future discovery year")
-    return summary, end
+    signal_end=pd.Timestamp(diagnosis["signal_end"])
+    if (end!=support.index[-1] or signal_end!=support.index[-26]):
+        raise ValueError("unsettled discovery signals")
+    summary["signal_end"]=str(signal_end.date())
+    return summary, signal_end
 
 
 def _grammar(columns):

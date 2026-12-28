@@ -189,8 +189,16 @@ def evaluate_stage(batch,stage,models,record=None,candidates=()):
             prior[key]=verify(batch/key)
             if read(batch/key/'lock.json')['config']!=config:raise ValueError('changed config')
         if record!=read(batch/'proposal/result.json')['proposal']:raise ValueError('changed formula')
-        if stage=='final' and (not candidates or candidates!=read(batch/'internal/result.json')['passed']):
-            raise ValueError('unqualified final candidates')
+        eligible=[B,C]+([E] if record['accepted'] else [])
+        if read(batch/'proposal/lock.json')['discovery']!=prior['discovery']:
+            raise ValueError('changed discovery record')
+        if stage=='final':
+            if read(batch/'internal/lock.json')['prior']!={k:prior[k] for k in ('discovery','proposal')}:
+                raise ValueError('changed prior evidence')
+            eligible=read(batch/'internal/result.json')['passed']
+        if (not eligible or list(candidates)!=eligible or
+            list(models)!=CORE[:4]+[k for k in eligible if k!=B]):
+            raise ValueError('unqualified model roster')
     path=reserve(batch,stage,dict(models=models,config=config,prior=prior,candidates=list(candidates),
                                  proposal=record))
     inputs=load_panel(PERIODS[stage][1])

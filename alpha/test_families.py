@@ -36,7 +36,9 @@ class FamilyInputs(unittest.TestCase):
             pd.testing.assert_frame_equal(a[k], b[k].loc[:cut], check_exact=True)
         for k in ("ivol_60", "idio_ret_60", "frog_id_60"):
             self.assertTrue(a[k].L.isna().all())
-        self.assertTrue(np.isfinite(a["ivol_60"].A.iloc[60]))
+        # BASE warms up before the first 60-day eligible peer window.
+        self.assertTrue(np.isnan(a["ivol_60"].A.iloc[60]))
+        self.assertTrue(np.isfinite(a["ivol_60"].A.iloc[200]))
 
     def test_filing_day_split_and_revision(self):
         hist = [dict(filed="2023-01-04", end="2022-12-31", accession="A", shares=10,
@@ -102,3 +104,9 @@ class FamilyInputs(unittest.TestCase):
         self.assertEqual(v.iloc[224], 0)
         self.assertTrue(np.isnan(v.iloc[284]))
         self.assertEqual(v.iloc[285], 0)
+
+    def test_peer_with_missing_open_cannot_move_ear(self):
+        self.p['open'].iloc[220,1]=np.nan
+        f=build_features(self.p,self.ind,self.f,[('A',219,220)])
+        ret=self.p['close'].iloc[220]/self.p['close'].iloc[219]-1
+        self.assertAlmostEqual(f['ear_8k'].A.iloc[220],ret.A-ret.iloc[2:6].mean())

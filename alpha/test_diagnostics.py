@@ -64,6 +64,7 @@ class DiagnosticsTests(unittest.TestCase):
         d=diagnose(p,p,self.op,self.days,h,[dict(m,delay=i) for i in (1,2,3,5)],y)
         self.assertIsNone(d['target_family'])
         self.assertEqual(d['errors'],0)
+        self.assertEqual(d['signal_end'],str(self.op.index[-26].date()))
         self.op.index=pd.bdate_range('2025-06-01',periods=90)
         with self.assertRaisesRegex(ValueError,'discovery'):
             diagnose(p,p,self.op,self.days,h,[],[])

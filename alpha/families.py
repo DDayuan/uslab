@@ -18,6 +18,23 @@ FAMILY_COLS = {
 }
 
 
+def support(p, data):
+    op = p['open']
+    if not op.index.is_monotonic_increasing or not op.index.is_unique or not op.columns.is_unique:
+        raise ValueError('invalid calendar or tickers')
+    ok = pd.DataFrame(True, index=op.index, columns=op.columns)
+    for name in ('open', 'close', 'high', 'low', 'volume'):
+        v = p[name]
+        if not v.index.equals(op.index) or not v.columns.equals(op.columns):
+            raise ValueError('misaligned prices')
+        ok &= np.isfinite(v) & (v > 0)
+    for name in BASE:
+        if not data[name].index.equals(op.index) or not data[name].columns.equals(op.columns):
+            raise ValueError('misaligned features')
+        ok &= np.isfinite(data[name])
+    return ok
+
+
 def peer_return(r, industry, eligible):
     """Equal-weight return of other eligible members of the same subindustry."""
     valid = r.where(eligible)
@@ -58,10 +75,9 @@ def build_features(p, industry, financial, windows):
     base = features(p)
     data = {k: base[k] for k in BASE}
     data.update({k: financial[k] for k in REPORTS})
-    # A verified peer return needs the two closes, independent of model warm-up.
-    support = c.gt(0)
+    eligible = support(p, data)
     r = c / c.shift() - 1
-    peer = peer_return(r, industry, support)
+    peer = peer_return(r, industry, eligible)
     residual = r - peer
     relative = (np.log1p(r) - np.log1p(peer)).rolling(60).sum()
     overnight = np.log(o / c.shift())
@@ -71,7 +87,7 @@ def build_features(p, industry, financial, windows):
     down_mean = (v * down).rolling(20).sum() / n.where(n > 0)
     floor = l.rolling(20).min()
     spread = h.rolling(20).max() - floor
-    ear, age = event_features(c, industry, support, windows)
+    ear, age = event_features(c, industry, eligible, windows)
     data.update(
         idio_ret_60=relative,
         frog_id_60=-np.sign(relative) * np.sign(residual).rolling(60).mean(),

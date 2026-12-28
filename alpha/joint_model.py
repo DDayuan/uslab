@@ -7,7 +7,7 @@ import pandas as pd
 
 from .evaluate import PARAMS, ROUNDS, folds, labels
 from .factors import BASE
-from .families import FAMILY_COLS
+from .families import FAMILY_COLS, support
 from .signals import REPORTS, tracks
 
 
@@ -18,19 +18,6 @@ def _aligned(frame, ref):
     if not frame.index.equals(ref.index) or not frame.columns.equals(ref.columns):
         raise ValueError('misaligned sessions or tickers')
     return frame
-
-
-def support(p, data):
-    op = p['open']
-    if not op.index.is_monotonic_increasing or not op.index.is_unique or not op.columns.is_unique:
-        raise ValueError('invalid calendar or tickers')
-    ok = pd.DataFrame(True, index=op.index, columns=op.columns)
-    for name in ('open', 'close', 'high', 'low', 'volume'):
-        v = _aligned(p[name], op)
-        ok &= np.isfinite(v) & (v > 0)
-    for name in BASE:
-        ok &= np.isfinite(_aligned(data[name], op))
-    return ok
 
 
 def interaction(data, mask):

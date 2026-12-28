@@ -66,3 +66,18 @@ class FreezeTests(TestCase):
             self.assertFalse(decision['promoted'])
             self.assertEqual(decision['status'],'sealed_unopened')
             test.assert_not_called()
+
+    def test_final_cannot_add_failed_candidate_even_when_other_passed(self):
+        with tempfile.TemporaryDirectory() as path,patch.object(runner,'load_panel') as load:
+            batch=Path(path)
+            lock=dict(config=runner.configuration())
+            digests={}
+            for name in ['discovery','proposal','internal']:
+                folder=runner.reserve(batch,name,dict(lock,discovery=digests.get('discovery'),prior=dict(digests)))
+                runner.write(folder/'result.json',dict(proposal=dict(accepted=False),passed=[runner.B]))
+                runner.seal(folder)
+                digests[name]=runner.verify(folder)
+            with self.assertRaisesRegex(ValueError,'model roster'):
+                runner.evaluate_stage(batch,'final',runner.CORE,dict(accepted=False),[runner.B])
+            load.assert_not_called()
+            self.assertFalse((batch/'final').exists())
